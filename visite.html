@@ -30,28 +30,20 @@
           <div>
             <p class="eyebrow">PRENEZ VOTRE TEMPS</p>
             <h1 class="visit-page-title" id="visit-title">Promenez-vous dans le musée</h1>
-            <p class="section-intro">Déplacez-vous tranquillement de salle en salle. Approchez-vous d’un objet et appuyez sur Entrée pour lire sa fiche.</p>
+            <p class="section-intro">Le musée est composé surtout de couloirs en tapis rouge, avec des croisements de temps en temps. Les murs sont en marbre; les grandes pièces sont exposées sur des socles protégés par des barrières.</p>
           </div>
           <div class="visit-badge"><span class="status-dot"></span> Visite libre</div>
         </div>
 
         <div class="visit-layout">
           <div class="map-column">
-            <div class="map-topline"><span>PLAN DU MUSÉE</span><span>Vue de dessus</span></div>
+            <div class="map-topline"><span>PLAN DU MUSÉE</span><span>Couloirs · tapis rouge · marbre</span></div>
             <div class="museum-map" id="museum-map" tabindex="0" role="application" aria-label="Plan interactif du musée. Utilisez les flèches du clavier pour vous déplacer.">
-              <div class="map-room room-inventions"><span>INVENTIONS</span></div>
-              <div class="map-room room-vivant"><span>SCIENCES &amp; VIVANT</span></div>
-              <div class="map-room room-avenir"><span>DEMAIN</span></div>
-              <div class="map-hall hall-top"></div><div class="map-hall hall-bottom"></div>
-              <div class="map-wall wall-one"></div><div class="map-wall wall-two"></div>
-              <div class="map-room room-memoires"><span>MÉMOIRES</span></div>
-              <div class="map-room room-energie"><span>ÉNERGIES</span></div>
-              <div class="map-room room-oceans"><span>OCÉANS</span></div>
-              <div class="map-visitor" id="map-visitor" aria-label="Votre position"><span aria-hidden="true">●</span></div>
+              <div class="map-visitor" id="map-visitor" aria-label="Votre position"><span class="avatar-shadow" aria-hidden="true"></span><span class="avatar-head" aria-hidden="true"></span><span class="avatar-body" aria-hidden="true"></span></div>
               <div class="map-markers" id="map-markers"></div>
             </div>
             <div class="map-footer">
-              <p id="visit-status" aria-live="polite">Cliquez sur le plan, puis utilisez les flèches pour vous déplacer.</p>
+              <p id="visit-status" aria-live="polite">Cliquez sur le plan, puis explorez avec les flèches du clavier.</p>
               <div class="direction-pad" aria-label="Commandes de déplacement">
                 <button type="button" data-move="up" aria-label="Aller vers le haut">↑</button>
                 <button type="button" data-move="left" aria-label="Aller vers la gauche">←</button>
@@ -65,7 +57,9 @@
             <div class="aside-title"><span class="aside-icon" aria-hidden="true">⌖</span><div><h2>Votre visite</h2><p>Exploration à votre rythme</p></div></div>
             <div class="legend-list">
               <div class="legend-item"><span class="legend-symbol visitor-symbol" aria-hidden="true">●</span><div><strong>Vous</strong><small>Votre position sur le plan</small></div></div>
-              <div class="legend-item"><span class="legend-symbol object-symbol" aria-hidden="true">✦</span><div><strong>Objet du musée</strong><small>Approchez-vous pour le découvrir</small></div></div>
+              <div class="legend-item"><span class="legend-symbol object-symbol" aria-hidden="true">✦</span><div><strong>Objet du musée</strong><small>50 objets placés au hasard</small></div></div>
+              <div class="legend-item"><span class="legend-symbol wall-object-symbol" aria-hidden="true">▣</span><div><strong>Objet mural</strong><small>Présenté sur un panneau</small></div></div>
+              <div class="legend-item"><span class="legend-symbol barrier-symbol" aria-hidden="true">▤</span><div><strong>Grande pièce</strong><small>Sur socle, protégée par des barrières</small></div></div>
               <div class="legend-item"><span class="legend-symbol room-symbol" aria-hidden="true">▧</span><div><strong>Fiche d’objet</strong><small>Appuyez sur Entrée à proximité</small></div></div>
             </div>
             <div class="object-detail" id="object-detail" aria-live="polite">
@@ -93,6 +87,7 @@
       <div class="dialog-art" id="dialog-art" aria-hidden="true"></div>
       <h2 id="dialog-title"></h2>
       <p id="dialog-description"></p>
+      <p class="source-link-wrap" id="dialog-source-wrap" hidden>Source : <a id="dialog-source" target="_blank" rel="noopener noreferrer"></a></p>
       <button class="button dialog-done" id="dialog-done" type="button">Continuer la visite</button>
     </dialog>
   </body>
