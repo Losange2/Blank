@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1180" viewBox="0 0 1440 1180" role="img" aria-labelledby="title desc">
+  <title id="title">Accueil du musée des réussites de l’Humanité</title>
+  <desc id="desc">Une barre de navigation, un carrousel principal, puis une grande grille de fiches d’objets présentées dans un ordre mélangé.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0a1627"/><stop offset="1" stop-color="#152c40"/></linearGradient>
+    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#164b55"/><stop offset=".55" stop-color="#23666a"/><stop offset="1" stop-color="#d18a52"/></linearGradient>
+    <linearGradient id="orb" x2=".8" y2="1"><stop stop-color="#e8bc78"/><stop offset=".5" stop-color="#5cc0b4"/><stop offset="1" stop-color="#2e596a"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="15" flood-color="#020811" flood-opacity=".26"/></filter>
+  </defs>
+  <rect width="1440" height="1180" fill="url(#bg)"/>
+  <circle cx="1290" cy="150" r="250" fill="#2a7b78" opacity=".1"/>
+  <!-- Navigation -->
+  <rect x="70" y="34" width="1300" height="82" rx="23" fill="#122238" stroke="#ffffff" stroke-opacity=".12"/>
+  <rect x="94" y="54" width="46" height="42" rx="13" fill="#e2a563"/>
+  <path d="M106 66h22M106 75h22M106 84h14" stroke="#142338" stroke-width="2.8" stroke-linecap="round"/>
+  <text x="158" y="72" fill="#fff" font-family="Arial,sans-serif" font-size="20" font-weight="700">MUSÉE 2046</text>
+  <text x="158" y="94" fill="#aebdc5" font-family="Arial,sans-serif" font-size="11" letter-spacing="1.7">LES RÉUSSITES DE L’HUMANITÉ</text>
+  <text x="760" y="83" fill="#e9eef0" font-family="Arial,sans-serif" font-size="14">Accueil</text>
+  <text x="852" y="83" fill="#b7c5ca" font-family="Arial,sans-serif" font-size="14">Collections</text>
+  <text x="972" y="83" fill="#b7c5ca" font-family="Arial,sans-serif" font-size="14">La visite</text>
+  <rect x="1178" y="52" width="164" height="46" rx="15" fill="#e8aa66"/>
+  <text x="1260" y="81" text-anchor="middle" fill="#18283a" font-family="Arial,sans-serif" font-size="13" font-weight="700">Visiter le musée →</text>
+  <!-- Carousel -->
+  <rect x="70" y="142" width="1300" height="365" rx="30" fill="url(#hero)" filter="url(#shadow)"/>
+  <path d="M70 400c230-83 380 73 625-20s420-130 675-36v163H70z" fill="#0c2638" opacity=".28"/>
+  <circle cx="1057" cy="324" r="133" fill="none" stroke="#f3d9a8" stroke-opacity=".3" stroke-width="1.5"/>
+  <ellipse cx="1057" cy="324" rx="133" ry="51" fill="none" stroke="#f3d9a8" stroke-opacity=".55" stroke-width="2" transform="rotate(-25 1057 324)"/>
+  <ellipse cx="1057" cy="324" rx="60" ry="133" fill="none" stroke="#f3d9a8" stroke-opacity=".3" stroke-width="1.5" transform="rotate(28 1057 324)"/>
+  <circle cx="1057" cy="324" r="88" fill="url(#orb)"/>
+  <path d="M990 326c39-53 96-70 131-43 22 17 21 41 2 58-19 18-51 17-70 42-16 20-40 29-59 18-26-14-28-48-4-75z" fill="#f1c47f" opacity=".6"/>
+  <circle cx="1178" cy="266" r="6" fill="#fff1cb"/><circle cx="938" cy="373" r="4" fill="#fff1cb"/>
+  <text x="116" y="207" fill="#f4c27e" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2.5">LE MUSÉE DU FUTUR · 2006—2046</text>
+  <text x="116" y="269" fill="#fffaf0" font-family="Arial,sans-serif" font-size="43" font-weight="700">Des objets. Des idées.</text>
+  <text x="116" y="319" fill="#fffaf0" font-family="Arial,sans-serif" font-size="43" font-weight="700">Une humanité qui avance.</text>
+  <text x="116" y="358" fill="#e0e9e6" font-family="Arial,sans-serif" font-size="16">Parcourez les traces d’un futur imaginé ensemble.</text>
+  <rect x="116" y="389" width="174" height="48" rx="15" fill="#f2bd78"/>
+  <text x="203" y="419" text-anchor="middle" fill="#17283a" font-family="Arial,sans-serif" font-size="13" font-weight="700">Lancer la visite  →</text>
+  <text x="116" y="475" fill="#d5e0dc" font-family="Arial,sans-serif" font-size="12">01</text>
+  <rect x="145" y="470" width="55" height="4" rx="2" fill="#f2bd78"/><rect x="207" y="470" width="24" height="4" rx="2" fill="#fff" opacity=".45"/><rect x="238" y="470" width="24" height="4" rx="2" fill="#fff" opacity=".45"/>
+  <text x="277" y="475" fill="#d5e0dc" font-family="Arial,sans-serif" font-size="12">03</text>
+  <circle cx="1300" cy="323" r="23" fill="#10233a" fill-opacity=".82" stroke="#fff" stroke-opacity=".45"/><path d="m1296 314 9 9-9 9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Object collection -->
+  <text x="74" y="572" fill="#fffaf0" font-family="Arial,sans-serif" font-size="26" font-weight="700">À découvrir dans le musée</text>
+  <text x="74" y="599" fill="#b6c4ca" font-family="Arial,sans-serif" font-size="14">Les objets sont mélangés : laissez-vous surprendre.</text>
+  <rect x="1173" y="548" width="197" height="48" rx="15" fill="#1a2e42" stroke="#ffffff" stroke-opacity=".15"/>
+  <path d="M1194 567a8 8 0 1 1 2 8m-2-8v7h7" fill="none" stroke="#81d3c3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1210" y="578" fill="#e7eeee" font-family="Arial,sans-serif" font-size="13">Mélanger les objets</text>
+  <!-- Card grid -->
+  <g filter="url(#shadow)">
+    <rect x="70" y="622" width="300" height="218" rx="22" fill="#192b40" stroke="#fff" stroke-opacity=".1"/>
+    <rect x="390" y="622" width="300" height="218" rx="22" fill="#192b40" stroke="#fff" stroke-opacity=".1"/>
+    <rect x="710" y="622" width="300" height="218" rx="22" fill="#192b40" stroke="#fff" stroke-opacity=".1"/>
+    <rect x="1030" y="622" width="340" height="218" rx="22" fill="#192b40" stroke="#fff" stroke-opacity=".1"/>
+    <rect x="70" y="862" width="300" height="218" rx="22" fill="#192b40" stroke="#fff" stroke-opacity=".1"/>
+    <rect x="390" y="862" width="300" height="218" rx="22" fill="#192b40" stroke="#fff" stroke-opacity=".1"/>
+    <rect x="710" y="862" width="300" height="218" rx="22" fill="#192b40" stroke="#fff" stroke-opacity=".1"/>
+    <rect x="1030" y="862" width="340" height="218" rx="22" fill="#192b40" stroke="#fff" stroke-opacity=".1"/>
+  </g>
+  <!-- Card 1: clean water orb -->
+  <rect x="84" y="636" width="272" height="104" rx="15" fill="#1e565d"/><circle cx="220" cy="688" r="35" fill="#75d2c2" opacity=".85"/><path d="M220 660c-14 17-22 25-22 34a22 22 0 0 0 44 0c0-9-8-17-22-34z" fill="#e5ffef" opacity=".8"/>
+  <text x="92" y="770" fill="#e6ae6e" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.3">2041 · ÉCOLOGIE</text><text x="92" y="799" fill="#fffaf0" font-family="Arial,sans-serif" font-size="17" font-weight="700">La goutte claire</text><text x="92" y="820" fill="#b8c5c9" font-family="Arial,sans-serif" font-size="12">Filtre portable d’eau douce</text>
+  <!-- Card 2: seed archive -->
+  <rect x="404" y="636" width="272" height="104" rx="15" fill="#524735"/><circle cx="540" cy="688" r="33" fill="#dca867"/><path d="M540 711c-3-31 6-43 20-50-1 18-7 32-20 38m-1 0c-6-17-17-24-29-24 4 14 13 24 29 28" fill="none" stroke="#203b37" stroke-width="4" stroke-linecap="round"/>
+  <text x="412" y="770" fill="#e6ae6e" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.3">2032 · BIODIVERSITÉ</text><text x="412" y="799" fill="#fffaf0" font-family="Arial,sans-serif" font-size="17" font-weight="700">La banque de graines</text><text x="412" y="820" fill="#b8c5c9" font-family="Arial,sans-serif" font-size="12">Un patrimoine vivant partagé</text>
+  <!-- Card 3: solar kite -->
+  <rect x="724" y="636" width="272" height="104" rx="15" fill="#334a62"/><path d="M860 654 891 688 860 723 829 688z" fill="#f0c271"/><path d="M860 654v69m-31-35h62" stroke="#fff3d4" stroke-width="2"/><path d="M860 723q-18 12-4 17 9 2 4-5" fill="none" stroke="#fff3d4" stroke-width="2"/>
+  <text x="732" y="770" fill="#e6ae6e" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.3">2028 · ÉNERGIE</text><text x="732" y="799" fill="#fffaf0" font-family="Arial,sans-serif" font-size="17" font-weight="700">Le cerf-volant solaire</text><text x="732" y="820" fill="#b8c5c9" font-family="Arial,sans-serif" font-size="12">De l’électricité dans le vent</text>
+  <!-- Card 4: community radio -->
+  <rect x="1044" y="636" width="312" height="104" rx="15" fill="#59414a"/><rect x="1178" y="657" width="44" height="62" rx="9" fill="#efb875"/><circle cx="1200" cy="678" r="10" fill="#263a4b"/><path d="M1189 699h22m-18 7h14m-8-48v-9" stroke="#263a4b" stroke-width="3" stroke-linecap="round"/>
+  <text x="1052" y="770" fill="#e6ae6e" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.3">2016 · COMMUNICATION</text><text x="1052" y="799" fill="#fffaf0" font-family="Arial,sans-serif" font-size="17" font-weight="700">La radio de quartier</text><text x="1052" y="820" fill="#b8c5c9" font-family="Arial,sans-serif" font-size="12">Le réseau qui rapproche les voisins</text>
+  <!-- Card 5: repair kit -->
+  <rect x="84" y="876" width="272" height="104" rx="15" fill="#514b3d"/><rect x="189" y="902" width="62" height="48" rx="10" fill="#d99d5d"/><path d="M205 902v-8h30v8m-37 14h44m-27-5v10" fill="none" stroke="#263a4b" stroke-width="4" stroke-linecap="round"/>
+  <text x="92" y="1010" fill="#e6ae6e" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.3">2037 · ARTISANAT</text><text x="92" y="1039" fill="#fffaf0" font-family="Arial,sans-serif" font-size="17" font-weight="700">La boîte à réparer</text><text x="92" y="1060" fill="#b8c5c9" font-family="Arial,sans-serif" font-size="12">Un atelier tient dans une boîte</text>
+  <!-- Card 6: translation lens -->
+  <rect x="404" y="876" width="272" height="104" rx="15" fill="#344c53"/><circle cx="540" cy="928" r="30" fill="none" stroke="#8ed8ca" stroke-width="8"/><path d="m562 950 18 18" stroke="#f0bd7b" stroke-width="8" stroke-linecap="round"/><circle cx="531" cy="921" r="3" fill="#fff"/><circle cx="548" cy="935" r="3" fill="#fff"/>
+  <text x="412" y="1010" fill="#e6ae6e" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.3">2044 · LANGUES</text><text x="412" y="1039" fill="#fffaf0" font-family="Arial,sans-serif" font-size="17" font-weight="700">Le prisme de dialogue</text><text x="412" y="1060" fill="#b8c5c9" font-family="Arial,sans-serif" font-size="12">Des langues qui se comprennent</text>
+  <!-- Card 7: coastal sensor -->
+  <rect x="724" y="876" width="272" height="104" rx="15" fill="#30505c"/><path d="M760 947q24-29 48 0t48 0t48 0" fill="none" stroke="#70d0c0" stroke-width="5"/><path d="M858 908v30m-10-25 10-13 10 13" fill="none" stroke="#f0bd7b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="732" y="1010" fill="#e6ae6e" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.3">2022 · OCÉANS</text><text x="732" y="1039" fill="#fffaf0" font-family="Arial,sans-serif" font-size="17" font-weight="700">Le veilleur des marées</text><text x="732" y="1060" fill="#b8c5c9" font-family="Arial,sans-serif" font-size="12">Un capteur citoyen du littoral</text>
+  <!-- Card 8: learning tablet -->
+  <rect x="1044" y="876" width="312" height="104" rx="15" fill="#444664"/><rect x="1179" y="894" width="43" height="68" rx="7" fill="#d9c4a0"/><rect x="1185" y="901" width="31" height="53" rx="3" fill="#5b8b88"/><path d="M1191 913h19m-19 8h19m-19 8h14" stroke="#e9f2dd" stroke-width="2" stroke-linecap="round"/>
+  <text x="1052" y="1010" fill="#e6ae6e" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.3">2035 · ÉDUCATION</text><text x="1052" y="1039" fill="#fffaf0" font-family="Arial,sans-serif" font-size="17" font-weight="700">Le carnet vivant</text><text x="1052" y="1060" fill="#b8c5c9" font-family="Arial,sans-serif" font-size="12">Apprendre en explorant le monde</text>
+</svg>
