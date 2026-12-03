@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Labyrinthe des Portes</title>
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<script>
+addEventListener('error',function(e){var t=e.target,m=(t&&(t.src||t.href))?'Fichier introuvable ou bloqué : '+(t.src||t.href):'Erreur JS : '+e.message;
+var d=document.getElementById('err');if(!d){d=document.createElement('div');d.id='err';d.setAttribute('style','background:#b00020;color:#fff;padding:10px;font:14px system-ui');document.body.insertBefore(d,document.body.firstChild)}
+var p=document.createElement('div');p.textContent=m;d.appendChild(p)},true);
+</script>
+<nav id="nav"><a href="#accueil" data-v="accueil">Accueil</a><a href="#regles" data-v="regles">Règles</a><a href="#classement" data-v="classement">Classement</a><button id="mute" title="Son (touche M)">🔊</button></nav>
+<main>
+<section class="view" id="v-accueil">
+ <div class="card c"><h1>🚪 Labyrinthe des Portes</h1>
+ <p>Franchis des portes, évite les monstres, tire dans les murs. <b>Chaque porte peut tout changer !</b></p>
+ <p><input id="pseudo" maxlength="14" placeholder="Ton pseudo"></p>
+ <p><small>Choisis un mode pour jouer :</small></p>
+ <div class="modes" id="modes"></div></div>
+</section>
+<section class="view" id="v-regles">
+ <div class="rules">
+  <div class="card"><div class="i">🚪</div><h2>1. Franchis les portes</h2><p>Chaque porte donne des points… et un effet surprise. Sa couleur ne dit rien : bonus ou malus, à toi de tenter !</p></div>
+  <div class="card"><div class="i">👾</div><h2>2. Évite les monstres</h2><p>Un seul contact et c’est fini. Tire dessus pour les abattre (le bouclier te sauve une fois).</p></div>
+  <div class="card"><div class="i">💥</div><h2>3. Tire dans les murs</h2><p>Les murs fissurés explosent et créent des raccourcis. Un mur bleu indestructible te coûte 1 s !</p></div>
+ </div>
+ <div class="card"><h2>Commandes</h2><p>Déplacement : flèches, ZQSD ou WASD · Tir : Espace ou clic · Pause : P ou Échap · Son : M</p></div>
+ <div class="card"><h2>Astuces</h2><p>🔗 Enchaîne les portes (moins de 6 s entre chaque) pour un combo jusqu’à ×5.<br>🇫🇷 Bleu → blanc → rouge = effet Tricolore.<br>🟠 Les chasseurs orange sont plus rapides.<br>🗺️ La minimap garde en mémoire ce que tu as exploré.<br>🎲 Les effets des portes sont redistribués régulièrement : écran retourné, flashbang, écran bleu, rickroll, moustique, monstres gelés, mode fantôme…</p></div>
+ <div class="card"><h2>Les modes</h2><p>🚪 <b>Classique</b> : 150 s, 10 monstres, un max de points.<br>🌪️ <b>Chaos</b> : 90 s, 18 monstres, portes quasi instantanées, effets redistribués toutes les 7 s.<br>⚡ <b>Sprint</b> : franchis 20 portes le plus vite possible (classement au chrono).</p></div>
+ <p class="c"><a class="btn" href="#accueil">Jouer</a></p>
+</section>
+<section class="view" id="v-classement">
+ <div class="card"><h2>🏆 Classements</h2><div class="tabs" id="modetabs"></div><div class="tabs" id="crittabs"></div>
+ <table><thead id="head"></thead><tbody id="board"></tbody></table>
+ <p><small>Classements enregistrés dans ce navigateur. Critères mesurés : score, portes, monstres abattus, combo max, murs détruits, tirs, temps (sprint).</small></p></div>
+ <p class="c"><a class="btn" href="#accueil">Jouer</a></p>
+</section>
+<section class="view" id="v-jeu"><div id="game"></div></section>
+<section class="view" id="v-resultat">
+ <div class="card c"><h1 id="restitle">Résultat</h1><p id="resmode"></p><div class="stats" id="res"></div><p id="rec" style="font-size:20px"></p>
+ <button class="btn" id="replay">Rejouer</button><a class="btn r" href="#classement">Classement</a><a class="btn" href="#accueil">Changer de mode</a></div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/phaser/3.80.1/phaser.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/app.js"></script>
+</body></html>
