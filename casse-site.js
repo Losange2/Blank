@@ -1,23 +1,43 @@
 (() => {
-  const excludedTags = new Set(['SCRIPT', 'STYLE', 'LINK', 'META', 'TITLE', 'NOSCRIPT', 'CANVAS']);
-  const style = document.createElement('style');
-  style.textContent = `
-    .casse-site-launcher, .casse-site-stop { position: fixed; z-index: 1000; min-height: 44px; padding: 10px 15px; border: 1px solid #e6ad69; border-radius: 12px; color: #f3eadb; background: #17283b; box-shadow: 0 5px 20px #0005; font: 600 14px 'Segoe UI', sans-serif; cursor: pointer; }
-    .casse-site-launcher { right: 16px; bottom: 16px; }
-    .casse-site-stop { top: 14px; right: 14px; }
-    .casse-site-launcher:focus-visible, .casse-site-stop:focus-visible { outline: 3px solid #83d2c2; outline-offset: 3px; }
-    .casse-site-canvas { position: fixed; z-index: 999; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .casse-site-hud { position: fixed; z-index: 1000; top: 14px; left: 14px; display: flex; gap: 14px; padding: 10px 14px; border: 1px solid #ffffff35; border-radius: 12px; color: #f3eadb; background: #17283beF; box-shadow: 0 5px 20px #0004; font: 600 13px 'Segoe UI', sans-serif; }
-    .casse-site-hud[hidden], .casse-site-stop[hidden], .casse-site-canvas[hidden], .casse-site-launcher[hidden] { display: none; }
-    .casse-site-hud [data-casse-status] { color: #c9d8d7; font-weight: 400; }
-    .casse-site-active [data-casse-target]:not([data-casse-broken]) { outline: 1px dashed #e6ad69a0; outline-offset: 2px; }
-    [data-casse-broken] { animation: casse-site-shatter .2s ease-in forwards; pointer-events: none !important; }
-    @keyframes casse-site-shatter { to { opacity: 0; transform: scale(.88) rotate(2deg); filter: blur(2px); } }
-    @media (prefers-reduced-motion: reduce) { [data-casse-broken] { animation: none; opacity: 0; } }
-    @media (max-width: 600px) { .casse-site-stop { top: 10px; right: 10px; min-height: 40px; padding: 8px 11px; font-size: 12px; } .casse-site-hud { top: 10px; left: 10px; gap: 8px; padding: 9px; font-size: 11px; } }
-  `;
-  document.head.append(style);
+  // Réglages du jeu, regroupés ici pour être faciles à modifier.
+  const GAME = {
+    startingLives: 3,
+    maxBalls: 6,
+    maxDevicePixelRatio: 2,
+    framesPerSecond: 60,
+    normalBallRadius: 8,
+    giantBallRadius: 14,
+    pointsPerElement: 10,
+    bonusDropChance: 0.2,
+    luckyDropChance: 0.45,
+    luckyDuration: 12000,
+    shortEffectDuration: 8000,
+    piercingDuration: 5000,
+    bonusFallSpeed: 145,
+    hitGroupSize: 4,
+    hitGroupRadius: 200,
+    paddleSpeed: 440,
+    widePaddleMultiplier: 1.6,
+    scoreMultiplierDuration: 10000,
+    magnetDuration: 10000,
+    bonusBombTargets: 3,
+    pointsBonusSmall: 50,
+    pointsBonusLarge: 100,
+    paddleGrowthStep: 0.3,
+    maxPaddleGrowth: 2.2,
+  };
 
+  // Récompenses définitives pour la partie, déclenchées une seule fois.
+  const SCORE_MILESTONES = [
+    { score: 250, reward: 'life' },
+    { score: 500, reward: 'paddle' },
+    { score: 750, reward: 'ball' },
+    { score: 1000, reward: 'doubleScore' },
+  ];
+
+  // Balises techniques exclues des cibles cassables.
+  const excludedTags = new Set(['SCRIPT', 'STYLE', 'LINK', 'META', 'TITLE', 'NOSCRIPT', 'CANVAS']);
+  // L'interface du jeu est créée ici ; son apparence est dans styles.css.
   const launcher = document.createElement('button');
   launcher.className = 'casse-site-launcher';
   launcher.type = 'button';
@@ -28,7 +48,11 @@
   const hud = document.createElement('div');
   hud.className = 'casse-site-hud';
   hud.hidden = true;
-  hud.innerHTML = '<span>Score : <b data-casse-score>0</b></span><span>Balles : <b data-casse-lives>3</b></span><span data-casse-status role="status" aria-live="polite">La page est en jeu.</span>';
+  hud.innerHTML = `
+    <span>Score : <b data-casse-score>0</b></span>
+    <span>Balles : <b data-casse-lives>3</b></span>
+    <span data-casse-status role="status" aria-live="polite">La page est en jeu.</span>
+  `;
   document.body.append(hud);
 
   const stop = document.createElement('button');
@@ -48,7 +72,8 @@
   const livesOutput = hud.querySelector('[data-casse-lives]');
   const status = hud.querySelector('[data-casse-status]');
   const keys = new Set();
-  const brokenTargets = new WeakSet();
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Pour ajouter un bonus, ajouter son symbole ici et son effet plus bas dans applyBonus.
   const bonusTypes = [
     { type: 'life', icon: '♥', color: '#e8818b' },
     { type: 'wide', icon: '↔', color: '#83d2c2' },
@@ -64,12 +89,13 @@
     { type: 'giant', icon: '●+', color: '#70d4bf' },
     { type: 'points100', icon: '+100', color: '#f3d16f' },
     { type: 'lucky', icon: '★', color: '#d1a3f2' },
+    { type: 'all', icon: '✦', color: '#fff0a8' },
   ];
   const bonuses = [];
-  let targets = [];
+  // État de la partie et effets temporaires.
   let score = 0;
-  let lives = 3;
-  let paddle = { x: 0, y: 0, width: 112, height: 12 };
+  let lives = GAME.startingLives;
+  let paddle = { x: 0, y: 0, width: 112, height: 12, flashUntil: 0 };
   let basePaddleWidth = 112;
   let paddleGrowth = 1;
   let wideUntil = 0;
@@ -80,6 +106,8 @@
   let giantUntil = 0;
   let luckyUntil = 0;
   let hasShield = false;
+  let permanentDoubleScore = false;
+  const reachedMilestones = new Set();
   let balls = [];
   let launched = true;
   let playing = false;
@@ -88,9 +116,16 @@
   let lastFocus = null;
   let currentDepth = null;
 
-  function collectTargets() {
+  // Les éléments sont cassés par profondeur : les enfants avant leurs parents.
+  function collectRemainingTargets() {
     return [...document.body.querySelectorAll('*')]
-      .filter(element => !excludedTags.has(element.tagName) && !element.hidden && !element.hasAttribute('data-casse-broken'))
+      .filter(element => {
+        // L'interface du jeu (lanceur, score, bouton d'arrêt) n'est jamais une cible.
+        if (element.closest('.casse-site-launcher, .casse-site-hud, .casse-site-stop')) return false;
+        if (excludedTags.has(element.tagName) || element.hidden || element.hasAttribute('data-casse-broken')) return false;
+        // Une fiche ou un bouton est une brique unique : son contenu interne ne devient pas cible.
+        return !element.parentElement?.closest('.object-card, button');
+      })
       .map(element => {
         const rect = element.getBoundingClientRect();
         let depth = 0;
@@ -100,33 +135,37 @@
       .filter(({ rect }) => rect.width > 0 && rect.height > 0);
   }
 
-  function allTargets() {
-    return collectTargets().map(({ element }) => element);
+  function getRemainingTargets() {
+    return collectRemainingTargets().map(({ element }) => element);
   }
 
-  function visibleTargets() {
-    const remaining = collectTargets();
+  // Sélectionne les cibles du niveau le plus profond encore présent.
+  function getCurrentLevelTargets() {
+    // Un élément hors écran ne doit pas bloquer les cibles visibles du niveau.
+    const remaining = collectRemainingTargets().filter(({ rect }) =>
+      rect.bottom > 0 && rect.top < window.innerHeight &&
+      rect.right > 0 && rect.left < window.innerWidth
+    );
     if (!remaining.length) return [];
-    const depth = Math.max(...remaining.map(target => target.depth));
+    // Une cible est cassable quand plus aucun de ses descendants visibles n'existe : enfants avant parents.
+    const hasChild = new Set();
+    remaining.forEach(({ element }) => {
+      for (let parent = element.parentElement; parent && !hasChild.has(parent); parent = parent.parentElement) hasChild.add(parent);
+    });
     document.body.querySelectorAll('[data-casse-target]').forEach(element => element.removeAttribute('data-casse-target'));
-    const level = remaining.filter(target => target.depth === depth).map(({ element }) => {
+    const level = remaining.filter(({ element }) => !hasChild.has(element)).map(({ element }) => {
       element.setAttribute('data-casse-target', '');
       return element;
     });
-    if (depth !== currentDepth) {
-      status.textContent = currentDepth === null
-        ? 'Premier niveau : les éléments les plus imbriqués sont cassables.'
-        : 'Niveau suivant : les éléments parents deviennent cassables.';
-      currentDepth = depth;
+    if (currentDepth === null) {
+      status.textContent = 'Premier niveau : les éléments les plus imbriqués sont cassables.';
+      currentDepth = 0;
     }
-    return level.filter(element => {
-      const rect = element.getBoundingClientRect();
-      return rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
-    });
+    return level;
   }
 
   function resizeCanvas() {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const ratio = Math.min(window.devicePixelRatio || 1, GAME.maxDevicePixelRatio);
     canvas.width = Math.round(window.innerWidth * ratio);
     canvas.height = Math.round(window.innerHeight * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -138,18 +177,134 @@
   }
 
   function resetBall() {
-    balls = [{ x: paddle.x, y: paddle.y - 14, radius: 8, vx: 4, vy: -5 }];
+    balls = [{ x: paddle.x, y: paddle.y - 14, radius: GAME.normalBallRadius, vx: 4, vy: -5, trail: [] }];
     launched = false;
   }
 
+  function animateScore() {
+    scoreOutput.classList.remove('casse-site-score-pop');
+    void scoreOutput.offsetWidth;
+    scoreOutput.classList.add('casse-site-score-pop');
+  }
+
+  function animateMilestone() {
+    status.classList.remove('casse-site-milestone-pop');
+    void status.offsetWidth;
+    status.classList.add('casse-site-milestone-pop');
+  }
+
+  // Retire visuellement du jeu les éléments touchés, puis les enlève de la page.
+  function removeElements(elements) {
+    elements.forEach(element => {
+      element.setAttribute('data-casse-broken', '');
+      window.setTimeout(() => element.remove(), 200);
+    });
+  }
+
+  function isScoreDoubled(now) {
+    return permanentDoubleScore || now < doubleUntil;
+  }
+
+  function growPaddle() {
+    paddleGrowth = Math.min(GAME.maxPaddleGrowth, paddleGrowth + GAME.paddleGrowthStep);
+    const wideMultiplier = performance.now() < wideUntil ? GAME.widePaddleMultiplier : 1;
+    paddle.width = Math.min(window.innerWidth - 24, basePaddleWidth * paddleGrowth * wideMultiplier);
+  }
+
+  function addOneBall() {
+    if (balls.length >= GAME.maxBalls) return false;
+    const template = balls[0] || { x: paddle.x, y: paddle.y - 14, radius: GAME.normalBallRadius, vx: 4, vy: -5 };
+    const direction = balls.length % 2 === 0 ? 1 : -1;
+    balls.push({ ...template, trail: [...(template.trail || [])], vx: template.vx + direction * 2.4 });
+    launched = true;
+    return true;
+  }
+
+  function fillWithBalls() {
+    while (addOneBall()) {
+      // Continue jusqu'au nombre maximum de balles.
+    }
+  }
+
+  // Ajoute des points et distribue les paliers atteints.
+  function awardPoints(basePoints, now) {
+    score += basePoints * (isScoreDoubled(now) ? 2 : 1);
+    scoreOutput.textContent = String(score);
+    animateScore();
+
+    const rewards = [];
+    SCORE_MILESTONES.forEach(milestone => {
+      if (score < milestone.score || reachedMilestones.has(milestone.score)) return;
+      reachedMilestones.add(milestone.score);
+
+      if (milestone.reward === 'life') {
+        lives += 1;
+        livesOutput.textContent = String(lives);
+        rewards.push(`Palier ${milestone.score} : une vie supplémentaire.`);
+      } else if (milestone.reward === 'paddle') {
+        growPaddle();
+        rewards.push(`Palier ${milestone.score} : raquette agrandie pour la partie.`);
+      } else if (milestone.reward === 'ball') {
+        if (addOneBall()) rewards.push(`Palier ${milestone.score} : une balle permanente en plus.`);
+        else {
+          lives += 1;
+          livesOutput.textContent = String(lives);
+          rewards.push(`Palier ${milestone.score} : une vie supplémentaire.`);
+        }
+      } else if (milestone.reward === 'doubleScore') {
+        permanentDoubleScore = true;
+        rewards.push(`Palier ${milestone.score} : score doublé jusqu'à la fin de la partie.`);
+      }
+    });
+
+    if (rewards.length) animateMilestone();
+    return rewards.join(' ');
+  }
+
+  // Un impact casse aussi quelques éléments voisins du même niveau.
+  function breakNearbyTargets(hitElement, levelTargets, now) {
+    const hitRect = hitElement.getBoundingClientRect();
+    const hitX = hitRect.left + hitRect.width / 2;
+    const hitY = hitRect.top + hitRect.height / 2;
+    const neighbors = levelTargets
+      .filter(element => element !== hitElement && !element.hasAttribute('data-casse-broken'))
+      .map(element => {
+        const rect = element.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        return { element, distance: Math.hypot(centerX - hitX, centerY - hitY) };
+      })
+      .filter(item => item.distance <= GAME.hitGroupRadius)
+      .sort((a, b) => a.distance - b.distance)
+      .slice(0, GAME.hitGroupSize - 1)
+      .map(item => item.element);
+    const broken = [hitElement, ...neighbors];
+
+    removeElements(broken);
+    const rewardMessage = awardPoints(broken.length * GAME.pointsPerElement, now);
+    status.textContent = `${broken.length} élément${broken.length > 1 ? 's' : ''} cassé${broken.length > 1 ? 's' : ''} par l’impact ! ${rewardMessage}`.trim();
+
+    const dropChance = now < luckyUntil ? GAME.luckyDropChance : GAME.bonusDropChance;
+    if (Math.random() < dropChance) {
+      const bonus = bonusTypes[Math.floor(Math.random() * bonusTypes.length)];
+      bonuses.push({ ...bonus, x: hitX, y: hitY, phase: Math.random() * Math.PI * 2 });
+    }
+  }
+
+  // Fait avancer une balle et gère ses rebonds sur la page et la raquette.
   function updateBall(ball, delta, now) {
     const width = window.innerWidth;
     const height = window.innerHeight;
-    ball.radius = now < giantUntil ? 14 : 8;
+    ball.radius = now < giantUntil ? GAME.giantBallRadius : GAME.normalBallRadius;
+    ball.trail ??= [];
+    ball.trail.push({ x: ball.x, y: ball.y });
+    if (ball.trail.length > 5) ball.trail.shift();
     const speedFactor = now < slowUntil ? .68 : 1;
-    ball.x += ball.vx * delta * 60 * speedFactor;
-    ball.y += ball.vy * delta * 60 * speedFactor;
-    if (ball.x < ball.radius || ball.x > width - ball.radius) ball.vx *= -1;
+    ball.x += ball.vx * delta * GAME.framesPerSecond * speedFactor;
+    ball.y += ball.vy * delta * GAME.framesPerSecond * speedFactor;
+    // On replace la balle dans la page pour éviter qu'elle reste coincée contre un bord.
+    if (ball.x < ball.radius) { ball.x = ball.radius; ball.vx = Math.abs(ball.vx); }
+    else if (ball.x > width - ball.radius) { ball.x = width - ball.radius; ball.vx = -Math.abs(ball.vx); }
     if (ball.y < 8 + ball.radius) ball.vy = Math.abs(ball.vy);
 
     if (ball.vy > 0 && ball.y + ball.radius >= paddle.y && ball.y - ball.radius <= paddle.y + paddle.height && Math.abs(ball.x - paddle.x) <= paddle.width / 2 + ball.radius) {
@@ -157,9 +312,11 @@
       ball.vx = offset * 5;
       ball.vy = -Math.max(3.5, Math.sqrt(55 - ball.vx * ball.vx));
       ball.y = paddle.y - ball.radius;
+      paddle.flashUntil = now + 150;
     }
 
-    for (const element of visibleTargets()) {
+    const targetsAtCurrentLevel = getCurrentLevelTargets();
+    for (const element of targetsAtCurrentLevel) {
       const rect = element.getBoundingClientRect();
       const x = Math.max(rect.left, Math.min(ball.x, rect.right));
       const y = Math.max(rect.top, Math.min(ball.y, rect.bottom));
@@ -167,31 +324,7 @@
       const dy = ball.y - y;
       if (dx * dx + dy * dy > ball.radius * ball.radius) continue;
 
-      const impactX = rect.left + rect.width / 2;
-      const impactY = rect.top + rect.height / 2;
-      const nearby = targets
-        .filter(candidate => candidate !== element && !candidate.hasAttribute('data-casse-broken'))
-        .map(candidate => {
-          const candidateRect = candidate.getBoundingClientRect();
-          return { candidate, distance: Math.hypot(candidateRect.left + candidateRect.width / 2 - impactX, candidateRect.top + candidateRect.height / 2 - impactY) };
-        })
-        .filter(item => item.distance <= 200)
-        .sort((a, b) => a.distance - b.distance)
-        .slice(0, 3)
-        .map(item => item.candidate);
-      nearby.unshift(element);
-      nearby.forEach(target => {
-        target.setAttribute('data-casse-broken', '');
-        brokenTargets.add(target);
-        window.setTimeout(() => target.remove(), 200);
-      });
-      score += nearby.length * 10 * (now < doubleUntil ? 2 : 1);
-      scoreOutput.textContent = String(score);
-      status.textContent = `${nearby.length} élément${nearby.length > 1 ? 's' : ''} cassé${nearby.length > 1 ? 's' : ''} par l’impact !`;
-      if (Math.random() < (now < luckyUntil ? .45 : .2)) {
-        const bonus = bonusTypes[Math.floor(Math.random() * bonusTypes.length)];
-        bonuses.push({ ...bonus, x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
-      }
+      breakNearbyTargets(element, targetsAtCurrentLevel, now);
       if (now >= pierceUntil) {
         if (Math.abs(dx) > Math.abs(dy)) ball.vx *= -1;
         else ball.vy *= -1;
@@ -201,6 +334,7 @@
     return ball.y - ball.radius > height;
   }
 
+  // Échange la trajectoire des balles qui se percutent.
   function resolveBallCollisions() {
     for (let firstIndex = 0; firstIndex < balls.length; firstIndex += 1) {
       for (let secondIndex = firstIndex + 1; secondIndex < balls.length; secondIndex += 1) {
@@ -231,23 +365,105 @@
     }
   }
 
+  // Applique le bonus attrapé par la raquette.
+  function applyBonus(bonus, now) {
+    const width = window.innerWidth;
+
+    switch (bonus.type) {
+      case 'life':
+        lives += 1;
+        livesOutput.textContent = String(lives);
+        status.textContent = 'Bonus rare : une vie supplémentaire !';
+        break;
+      case 'wide':
+        wideUntil = now + GAME.shortEffectDuration;
+        paddle.width = Math.min(width - 24, basePaddleWidth * paddleGrowth * GAME.widePaddleMultiplier);
+        status.textContent = 'Bonus rare : raquette élargie pendant 8 secondes !';
+        break;
+      case 'slow':
+        slowUntil = now + GAME.shortEffectDuration;
+        status.textContent = 'Bonus rare : balle ralentie pendant 8 secondes !';
+        break;
+      case 'points':
+      case 'points100': {
+        const points = bonus.type === 'points' ? GAME.pointsBonusSmall : GAME.pointsBonusLarge;
+        const rewardMessage = awardPoints(points, now);
+        status.textContent = `Bonus rare : ${points} points ! ${rewardMessage}`.trim();
+        break;
+      }
+      case 'double':
+        doubleUntil = now + GAME.scoreMultiplierDuration;
+        status.textContent = 'Bonus rare : score doublé pendant 10 secondes !';
+        break;
+      case 'shield':
+        hasShield = true;
+        status.textContent = 'Bonus rare : bouclier prêt à sauver une balle perdue.';
+        break;
+      case 'magnet':
+        magnetUntil = now + GAME.magnetDuration;
+        status.textContent = 'Bonus rare : aimant à bonus pendant 10 secondes !';
+        break;
+      case 'pierce':
+        pierceUntil = now + GAME.piercingDuration;
+        status.textContent = 'Bonus rare : balle perforante pendant 5 secondes !';
+        break;
+      case 'multiball': {
+        fillWithBalls();
+        status.textContent = 'Bonus rare : plusieurs balles en jeu !';
+        break;
+      }
+      case 'grow':
+        growPaddle();
+        status.textContent = 'Bonus rare : ta raquette grandit pour le reste de la partie !';
+        break;
+      case 'bomb': {
+        const victims = getCurrentLevelTargets().slice(0, GAME.bonusBombTargets);
+        removeElements(victims);
+        const rewardMessage = awardPoints(victims.length * GAME.pointsPerElement, now);
+        status.textContent = `Bonus rare : bombe ! ${victims.length} éléments du niveau sont cassés. ${rewardMessage}`.trim();
+        break;
+      }
+      case 'giant':
+        giantUntil = now + GAME.shortEffectDuration;
+        status.textContent = 'Bonus rare : balle géante pendant 8 secondes !';
+        break;
+      case 'lucky':
+        luckyUntil = now + GAME.luckyDuration;
+        status.textContent = 'Bonus rare : les drops sont plus fréquents pendant 12 secondes !';
+        break;
+      case 'all':
+        bonusTypes
+          .filter(effect => effect.type !== 'all')
+          .forEach(effect => applyBonus(effect, now));
+        status.textContent = 'Bonus ultime : tu as obtenu tous les bonus !';
+        break;
+    }
+  }
+
+  // Dessine la raquette, les balles et les bonus sur le canevas transparent.
   function draw() {
     if (!ctx) return;
     const width = window.innerWidth;
     const height = window.innerHeight;
     ctx.clearRect(0, 0, width, height);
+    const now = performance.now();
     bonuses.forEach(bonus => {
+      const bob = prefersReducedMotion ? 0 : Math.sin(now / 180 + bonus.phase) * 3;
+      ctx.save();
+      ctx.translate(bonus.x, bonus.y + bob);
+      if (!prefersReducedMotion) ctx.rotate(Math.sin(now / 400 + bonus.phase) * .12);
       ctx.fillStyle = bonus.color;
       ctx.beginPath();
-      ctx.roundRect(bonus.x - 12, bonus.y - 12, 24, 24, 8);
+      ctx.roundRect(-12, -12, 24, 24, 8);
       ctx.fill();
       ctx.fillStyle = '#17283b';
       ctx.font = 'bold 15px Segoe UI, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(bonus.icon, bonus.x, bonus.y + 1);
+      ctx.fillText(bonus.icon, 0, 1);
+      ctx.restore();
     });
-    ctx.fillStyle = '#e6ad69';
+    ctx.fillStyle = now < paddle.flashUntil ? '#fff0bd' : '#e6ad69';
     ctx.beginPath();
     ctx.roundRect(paddle.x - paddle.width / 2, paddle.y, paddle.width, paddle.height, 6);
     ctx.fill();
@@ -255,7 +471,16 @@
     ctx.shadowColor = performance.now() < pierceUntil ? '#f2e89a' : '#83d2c2';
     ctx.shadowBlur = 16;
     balls.forEach(ball => {
-      ball.radius = performance.now() < giantUntil ? 14 : 8;
+      ball.radius = performance.now() < giantUntil ? GAME.giantBallRadius : GAME.normalBallRadius;
+      if (!prefersReducedMotion) {
+        ball.trail?.forEach((point, index) => {
+          ctx.globalAlpha = (index + 1) / ball.trail.length * .22;
+          ctx.beginPath();
+          ctx.arc(point.x, point.y, ball.radius * .7, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+      ctx.globalAlpha = 1;
       ctx.beginPath();
       ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
       ctx.fill();
@@ -269,10 +494,11 @@
     draw();
   }
 
+  // Met à jour les bonus, les balles, la raquette et le score à chaque image.
   function update(delta) {
     const width = window.innerWidth;
     const height = window.innerHeight;
-    const step = 440 * delta;
+    const step = GAME.paddleSpeed * delta;
     if (keys.has('arrowleft') || keys.has('a')) paddle.x -= step;
     if (keys.has('arrowright') || keys.has('d')) paddle.x += step;
     paddle.x = Math.max(paddle.width / 2, Math.min(width - paddle.width / 2, paddle.x));
@@ -286,7 +512,7 @@
       slowUntil = 0;
       status.textContent = 'Le bonus balle ralentie est terminé.';
     }
-    if (doubleUntil && now >= doubleUntil) {
+    if (!permanentDoubleScore && doubleUntil && now >= doubleUntil) {
       doubleUntil = 0;
       status.textContent = 'Le bonus score doublé est terminé.';
     }
@@ -306,71 +532,13 @@
       luckyUntil = 0;
       status.textContent = 'Le bonus chance est terminé.';
     }
-    bonuses.forEach(bonus => { bonus.y += 145 * delta; });
+    bonuses.forEach(bonus => { bonus.y += GAME.bonusFallSpeed * delta; });
     for (let index = bonuses.length - 1; index >= 0; index -= 1) {
       const bonus = bonuses[index];
       const catchRange = performance.now() < magnetUntil ? 90 : 12;
       if (bonus.y >= paddle.y - 12 && bonus.y <= paddle.y + paddle.height + 12 && Math.abs(bonus.x - paddle.x) <= paddle.width / 2 + catchRange) {
         bonuses.splice(index, 1);
-        if (bonus.type === 'life') {
-          lives += 1;
-          livesOutput.textContent = String(lives);
-          status.textContent = 'Bonus rare : une vie supplémentaire !';
-        } else if (bonus.type === 'wide') {
-          wideUntil = now + 8000;
-          paddle.width = Math.min(width - 24, basePaddleWidth * paddleGrowth * 1.6);
-          status.textContent = 'Bonus rare : raquette élargie pendant 8 secondes !';
-        } else if (bonus.type === 'slow') {
-          slowUntil = now + 8000;
-          status.textContent = 'Bonus rare : balle ralentie pendant 8 secondes !';
-        } else if (bonus.type === 'points') {
-          score += 50 * (now < doubleUntil ? 2 : 1);
-          scoreOutput.textContent = String(score);
-          status.textContent = 'Bonus rare : 50 points !';
-        } else if (bonus.type === 'double') {
-          doubleUntil = now + 10000;
-          status.textContent = 'Bonus rare : score doublé pendant 10 secondes !';
-        } else if (bonus.type === 'shield') {
-          hasShield = true;
-          status.textContent = 'Bonus rare : bouclier prêt à sauver une balle perdue.';
-        } else if (bonus.type === 'magnet') {
-          magnetUntil = now + 10000;
-          status.textContent = 'Bonus rare : aimant à bonus pendant 10 secondes !';
-        } else if (bonus.type === 'pierce') {
-          pierceUntil = now + 5000;
-          status.textContent = 'Bonus rare : balle perforante pendant 5 secondes !';
-        } else if (bonus.type === 'multiball') {
-          const template = balls[0] || { x: paddle.x, y: paddle.y - 14, radius: 8, vx: 4, vy: -5 };
-          while (balls.length < 6) {
-            const direction = balls.length % 2 === 0 ? 1 : -1;
-            balls.push({ ...template, vx: template.vx + direction * 2.4 });
-          }
-          launched = true;
-          status.textContent = 'Bonus rare : plusieurs balles en jeu !';
-        } else if (bonus.type === 'grow') {
-          paddleGrowth = Math.min(2.2, paddleGrowth + .3);
-          paddle.width = Math.min(width - 24, basePaddleWidth * paddleGrowth * (now < wideUntil ? 1.6 : 1));
-          status.textContent = 'Bonus rare : ta raquette grandit pour le reste de la partie !';
-        } else if (bonus.type === 'bomb') {
-          const victims = visibleTargets().slice(0, 3);
-          victims.forEach(element => {
-            element.setAttribute('data-casse-broken', '');
-            window.setTimeout(() => element.remove(), 200);
-          });
-          score += victims.length * 10 * (now < doubleUntil ? 2 : 1);
-          scoreOutput.textContent = String(score);
-          status.textContent = `Bonus rare : bombe ! ${victims.length} éléments du niveau sont cassés.`;
-        } else if (bonus.type === 'giant') {
-          giantUntil = now + 8000;
-          status.textContent = 'Bonus rare : balle géante pendant 8 secondes !';
-        } else if (bonus.type === 'points100') {
-          score += 100 * (now < doubleUntil ? 2 : 1);
-          scoreOutput.textContent = String(score);
-          status.textContent = 'Bonus rare : 100 points !';
-        } else if (bonus.type === 'lucky') {
-          luckyUntil = now + 12000;
-          status.textContent = 'Bonus rare : les drops sont plus fréquents pendant 12 secondes !';
-        }
+        applyBonus(bonus, now);
       } else if (bonus.y > height + 16) bonuses.splice(index, 1);
     }
 
@@ -385,9 +553,9 @@
     }
     resolveBallCollisions();
     if (balls.length === 0) {
-      if (hasShield) {
+      const shielded = hasShield;
+      if (shielded) {
         hasShield = false;
-        status.textContent = 'Le bouclier a empêché la perte d’une vie.';
       } else {
         lives -= 1;
         livesOutput.textContent = String(lives);
@@ -397,11 +565,17 @@
         return;
       }
       resetBall();
+      status.textContent = shielded
+        ? 'Le bouclier t’a sauvé : espace ou clic pour relancer.'
+        : 'Balle perdue : espace ou clic pour relancer.';
     }
-    if (allTargets().length === 0 && bonuses.length === 0) finish('Bravo !', `Toute la page est cassée. Score : ${score}.`);
+    if (getRemainingTargets().length === 0 && bonuses.length === 0) {
+      finish('Bravo !', `Toute la page est cassée. Score : ${score}.`);
+    }
     draw();
   }
 
+  // Boucle d'animation appelée par le navigateur.
   function tick(time) {
     if (!playing) return;
     const delta = Math.min((time - previousTime) / 1000 || 0, 1 / 30);
@@ -410,9 +584,12 @@
     if (playing) frame = requestAnimationFrame(tick);
   }
 
+  // Prépare une nouvelle partie sans recharger la page.
   function startGame() {
+    // Les points du carrousel disparaissent ensemble dès le début du jeu.
+    removeElements([...document.querySelectorAll('.slide-dot')]);
     score = 0;
-    lives = 3;
+    lives = GAME.startingLives;
     currentDepth = null;
     bonuses.length = 0;
     wideUntil = 0;
@@ -424,13 +601,16 @@
     giantUntil = 0;
     luckyUntil = 0;
     hasShield = false;
+    permanentDoubleScore = false;
+    reachedMilestones.clear();
     scoreOutput.textContent = '0';
-    livesOutput.textContent = '3';
-    status.textContent = '← → ou A / D · espace pour lancer · fais défiler la page pour trouver d’autres éléments.';
+    livesOutput.textContent = String(GAME.startingLives);
+    status.textContent = '← → déplacer · faire défiler pour continuer';
     paddle.x = window.innerWidth / 2;
     resizeCanvas();
-    targets = visibleTargets();
+    getCurrentLevelTargets();
     resetBall();
+    launched = true;
     canvas.hidden = false;
     hud.hidden = false;
     stop.hidden = false;
@@ -443,6 +623,7 @@
     frame = requestAnimationFrame(tick);
   }
 
+  // Arrête le jeu, mais conserve les éléments déjà cassés.
   function stopGame() {
     playing = false;
     cancelAnimationFrame(frame);
@@ -456,13 +637,16 @@
     lastFocus?.focus();
   }
 
+  // Commandes clavier, souris et boutons de contrôle.
   launcher.addEventListener('click', () => {
     lastFocus = document.activeElement;
     startGame();
   });
   stop.addEventListener('click', stopGame);
   window.addEventListener('resize', () => { if (playing) resizeCanvas(); });
-  window.addEventListener('scroll', () => { if (playing) targets = visibleTargets(); }, { passive: true });
+  window.addEventListener('scroll', () => {
+    if (playing) getCurrentLevelTargets();
+  }, { passive: true });
   window.addEventListener('keydown', event => {
     if (!playing) return;
     const key = event.key.toLowerCase();
