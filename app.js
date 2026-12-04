@@ -1268,11 +1268,7 @@ function enterLabyrinth() {
 }
 
 function enterCardGame() {
-  if (window.location.protocol === 'file:') {
-    status.textContent = 'WhiteJan nécessite PHP. Lancez « php -S 127.0.0.1:8000 » dans le dossier du projet, puis ouvrez http://127.0.0.1:8000/.';
-    return;
-  }
-  window.location.href = 'whitejan.php';
+  window.location.href = 'whitejan.html';
 }
 
 function talkToPingu() {
