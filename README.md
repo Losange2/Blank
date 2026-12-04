@@ -8,6 +8,8 @@ Ouvrir `index.html` dans un navigateur. Le site est statique et n’a pas besoin
 
 ## Pages
 
+- **Labyrinthe des Portes (`labyrinthe-portes.html`)** : jeu à part entière avec modes, monstres et classement. Il est aussi accessible depuis la page du labyrinthe calme.
+
 - **Labyrinthe (`labyrinthe.html`)** : entrée depuis la porte de la salle casino. Parcours le labyrinthe avec les flèches du clavier ou les commandes à l’écran, puis retourne au casino.
 
 - **Accueil (`index.html`)** : carrousel et grand espace de fiches empilées. Glisser une carte à la souris ou au doigt; quand elle est sélectionnée, les flèches la déplacent aussi. Le bouton × la retire, « Tout réafficher » restaure les fiches retirées et « Mélanger » redistribue les fiches visibles. « Lire la fiche » ouvre son détail.
