@@ -394,6 +394,7 @@ function placeCard(card, left, top) {
   card.dataset.top = String(y);
   card.style.left = `${x}%`;
   card.style.top = `${y}%`;
+  grid.dispatchEvent(new CustomEvent('museum:card-moved', { bubbles: true, detail: { card } }));
 }
 
 function enableCardMovement(card) {
@@ -417,6 +418,7 @@ function enableCardMovement(card) {
     if (!drag || drag.id !== event.pointerId) return;
     drag = null;
     card.classList.remove('is-dragging');
+    grid.dispatchEvent(new CustomEvent('museum:card-moved', { bubbles: true, detail: { card } }));
   };
   card.addEventListener('pointerup', stopDrag);
   card.addEventListener('pointercancel', stopDrag);
@@ -443,7 +445,9 @@ function enableCardMovement(card) {
 
 function renderCards(objects) {
   if (!grid) return;
+  const gameElements = [...grid.querySelectorAll('.pingu-game-shell, .pingu-game-layer')];
   grid.replaceChildren();
+  grid.append(...gameElements);
   highestCardLayer = objects.length;
   for (const [index, object] of objects.entries()) {
     const article = document.createElement('article');
@@ -489,6 +493,7 @@ function renderCards(objects) {
       visibleObjectIds.delete(object.id);
       article.remove();
       updateBoardStatus();
+      grid.dispatchEvent(new CustomEvent('museum:cards-rendered', { bubbles: true }));
     });
     actions.append(openButton);
     body.append(meta, title, summary);
@@ -497,6 +502,7 @@ function renderCards(objects) {
     placeCard(article, Math.random() * 100, Math.random() * 100);
     enableCardMovement(article);
   }
+  grid.dispatchEvent(new CustomEvent('museum:cards-rendered', { bubbles: true }));
   updateBoardStatus();
 }
 

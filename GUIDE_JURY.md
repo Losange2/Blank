@@ -11,7 +11,7 @@ Depuis la racine du dépôt, lancer `php -S 127.0.0.1:8000`, puis ouvrir <http:/
 - Sélectionner un objet dans la liste pour afficher le chemin qui y mène. Les objets trouvés rejoignent l’album.
 - Les dates jusqu’en 2025 correspondent aux repères historiques de la collection. Les cartes de 2026 à 2046 portent la mention **Projection imaginée** : elles illustrent des possibilités, pas des faits établis.
 - Dans le casino, s’approcher de l’unique table et appuyer sur **E** pour ouvrir WhiteJan. Le solde affiché est fictif et ne peut pas être converti en argent.
-- Le portefeuille commence à **1 000 € fictifs**. Chaque point du Laser Game ou du casse-site ajoute **1 € fictif**; WhiteJan dépense et fait gagner le même solde dans ce navigateur.
+- Le portefeuille commence à **1 000 € fictifs**. Chaque point du Laser Game, du casse-site ou du mini-jeu Pingu ajoute **1 € fictif**; WhiteJan dépense et fait gagner le même solde dans ce navigateur.
 
 ## Quête 2 : Labyrinthe des Portes
 
@@ -33,7 +33,9 @@ Depuis l’accueil ou la visite, appuyer sur **Jouer au casse-site**. Déplacer 
 
 ## Quête 4 : Pingu
 
-Pendant la visite, approcher Pingu et appuyer sur **E**. Il confie une recherche d’objet; retrouver l’objet dans le musée et interagir avec sa fiche, puis revenir voir Pingu pour continuer. La progression et l’album sont sauvegardés dans le navigateur.
+Sur l’accueil, rejoindre le bac de fiches et démarrer la partie avec le bouton placé dans le bac. Pingu apparaît en bas à gauche; les fiches du musée servent de plateformes et restent déplaçables pendant la partie. Utiliser **← / →** ou **Q / D** (clavier AZERTY) pour se déplacer, puis **Espace** ou **↑** pour sauter. Sur téléphone, utiliser les boutons tactiles. Éviter les blocs de glace, prendre les trois poissons et rejoindre l’igloo. Chaque poisson rapporte 100 points; atteindre l’igloo après avoir tout récupéré ajoute 100 points. Le score devient le même montant en euros fictifs dans le portefeuille du navigateur.
+
+La promenade du musée garde en plus la rencontre avec Pingu qui propose une recherche d’objet; cette interaction est indépendante du mini-jeu de la quête.
 
 ## Quête 5 : casino CGI
 

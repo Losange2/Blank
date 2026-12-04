@@ -9,7 +9,9 @@
     <title>Musée de demain — Les réussites de l’Humanité</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="museum-wallet.css">
+    <link rel="stylesheet" href="pingu-game.css">
     <script src="museum-wallet.js" defer></script>
+    <script src="pingu-game.js" defer></script>
     <script src="app.js" defer></script>
     <script src="casse-site.js" defer></script>
   </head>
@@ -23,6 +25,7 @@
       <nav class="main-nav" aria-label="Navigation principale">
         <a href="index.html" class="nav-link is-current" aria-current="page">Accueil</a>
         <a href="#objets" class="nav-link">Les objets</a>
+        <a href="#quete-pingu" class="nav-link">Jouer avec Pingu</a>
         <a href="#album" class="nav-link">Album</a>
         <a href="visite.html" class="nav-link">Visiter le musée</a>
       </nav>
@@ -55,6 +58,16 @@
         </div>
       </section>
 
+      <section class="pingu-quest-section page-width" id="quete-pingu" aria-labelledby="pingu-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">QUÊTE KPS · MINI-JEU</p>
+            <h2 id="pingu-title">Aide Pingu à traverser la banquise</h2>
+            <p class="section-intro">Pingu commence en bas à gauche des fiches mélangées. Fais-le sauter sur les cartes du musée pour récupérer les poissons et atteindre l’igloo.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="collection-section page-width" id="objets" aria-labelledby="collection-title">
         <div class="section-heading">
           <div>
@@ -68,7 +81,23 @@
           </div>
         </div>
         <p class="board-status" id="board-status" aria-live="polite"></p>
-        <div class="card-board" id="object-grid" aria-label="Collection de fiches d’objets mélangées"></div>
+        <div class="card-board" id="object-grid" aria-label="Collection de fiches d’objets mélangées">
+          <div class="pingu-game-shell">
+            <button class="button" id="pingu-start" type="button">Jouer avec Pingu</button>
+            <div class="pingu-game-hud" aria-label="État de la partie">
+              <p id="pingu-score">Poissons : 0 / 3 · Score : 0</p>
+              <p id="pingu-lives">Vies : 3</p>
+            </div>
+            <div class="pingu-game-controls">
+              <p id="pingu-status" role="status" aria-live="polite">Commandes : ← / → ou Q / D pour bouger · Espace ou ↑ pour sauter.</p>
+              <div class="pingu-touch-pad" aria-label="Commandes tactiles de Pingu">
+                <button type="button" data-pingu-control="left" aria-label="Aller à gauche">←</button>
+                <button type="button" data-pingu-control="jump" aria-label="Sauter">Saut</button>
+                <button type="button" data-pingu-control="right" aria-label="Aller à droite">→</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="album-section page-width" id="album" aria-labelledby="album-title">

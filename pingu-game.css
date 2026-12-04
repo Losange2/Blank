@@ -1,0 +1,37 @@
+.pingu-quest-section { padding-top: 44px; padding-bottom: 30px; }
+.pingu-game-shell { position: absolute; z-index: 1100; top: 12px; left: 12px; width: min(350px, calc(100% - 24px)); padding: 12px; border: 1px solid rgba(131,210,194,.38); border-radius: 16px; background: rgba(16,28,44,.94); box-shadow: 0 12px 30px rgba(0,0,0,.32); }
+.pingu-game-hud, .pingu-game-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #f7f4ec; }
+.pingu-game-hud { font-size: 13px; font-weight: 750; }
+.pingu-game-hud p, .pingu-game-controls p { margin: 0; }
+.pingu-game-controls { margin-top: 10px; color: #d2e1e2; font-size: 12px; }
+.pingu-touch-pad { display: flex; gap: 8px; }
+.pingu-touch-pad button { min-width: 46px; min-height: 42px; padding: 7px 12px; border: 1px solid rgba(131,210,194,.55); border-radius: 10px; color: #f7f4ec; background: #20394c; font: 800 17px 'Segoe UI',sans-serif; touch-action: none; }
+.pingu-touch-pad button:active { background: #315a68; transform: translateY(1px); }
+.pingu-touch-pad button:focus-visible { outline: 3px solid #efb976; outline-offset: 2px; }
+.card-board.pingu-game-active { outline: 2px solid rgba(131,210,194,.75); outline-offset: 3px; }
+.pingu-game-layer { position: absolute; z-index: 1000; inset: 0; pointer-events: none; }
+.pingu-game-layer[hidden] { display: none; }
+.pingu-player, .pingu-obstacle, .pingu-fish, .pingu-exit { position: absolute; display: grid; place-items: center; }
+.pingu-player { z-index: 5; width: 42px; height: 48px; transform-origin: center bottom; font-size: 38px; line-height: 1; filter: drop-shadow(0 4px 2px rgba(21,51,61,.3)); user-select: none; }
+.pingu-player.is-walking { animation: pingu-walk .22s ease-in-out infinite alternate; }
+.pingu-player.is-hurt { animation: pingu-hurt .12s steps(2) infinite; }
+.pingu-obstacle { z-index: 3; width: 32px; height: 42px; border: 2px solid rgba(255,255,255,.85); border-radius: 10px 10px 5px 5px; color: #e8fbff; background: linear-gradient(145deg,#79b8cb,#4e829d); box-shadow: 0 5px 0 #39677a; font-size: 24px; }
+.pingu-fish, .pingu-exit { z-index: 4; width: 36px; height: 36px; border-radius: 50%; font-size: 25px; filter: drop-shadow(0 3px 4px rgba(26,65,75,.22)); }
+.pingu-fish { animation: pingu-fish-float 1.5s ease-in-out infinite alternate; }
+.pingu-fish[hidden] { display: none; }
+.pingu-exit { width: 46px; height: 48px; border-radius: 12px; background: rgba(255,255,255,.76); font-size: 34px; }
+.card-board.pingu-game-active::after { position: absolute; z-index: 999; bottom: 0; left: 0; width: 84px; height: 14px; border-radius: 0 10px 0 0; background: linear-gradient(#fff 0 25%, #b8e4e6 27% 100%); box-shadow: 0 0 0 1px rgba(255,255,255,.7); content: ''; pointer-events: none; }
+@keyframes pingu-walk { to { translate: 0 -3px; rotate: 4deg; } }
+@keyframes pingu-hurt { to { opacity: .4; } }
+@keyframes pingu-fish-float { to { translate: 0 -7px; rotate: -5deg; } }
+@media (max-width: 600px) {
+  .pingu-quest-section { padding-top: 30px; padding-bottom: 24px; }
+  .pingu-game-shell { padding: 10px; }
+  .pingu-game-hud { font-size: 11px; }
+  .pingu-game-controls { align-items: flex-start; flex-direction: column; }
+  .pingu-touch-pad { align-self: stretch; justify-content: center; }
+  .pingu-touch-pad button { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pingu-player.is-walking, .pingu-player.is-hurt, .pingu-fish { animation: none; }
+}

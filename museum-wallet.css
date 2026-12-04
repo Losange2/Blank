@@ -1,7 +1,7 @@
 .museum-wallet-balance {
   position: fixed;
   z-index: 1200;
-  right: 14px;
+  left: 14px;
   bottom: 14px;
   max-width: calc(100vw - 28px);
   margin: 0;
@@ -14,5 +14,5 @@
   font: 700 12px/1.4 'Segoe UI', Arial, sans-serif;
 }
 @media (max-width: 600px) {
-  .museum-wallet-balance { right: 8px; bottom: 8px; font-size: 11px; }
+  .museum-wallet-balance { left: 8px; bottom: 8px; font-size: 11px; }
 }
