@@ -1258,7 +1258,7 @@ function updatePlayer(message) {
 
 function enterLabyrinth() {
   try { sessionStorage.setItem('museum-return-to-casino', '1'); } catch { /* Le lien de retour reste disponible sans sauvegarde. */ }
-  window.location.href = 'labyrinthe.html';
+  window.location.href = 'labyrinthe-portes.html';
 }
 
 function enterCardGame() {

@@ -1,0 +1,7 @@
+{
+  "name": "litha-coffee-loader",
+  "version": "1.0.0",
+  "description": "Composant accessible de chargement animé autour d’une machine à café.",
+  "exports": "./litha-loader.js",
+  "files": ["litha-loader.js", "litha-loader.css", "README.md"]
+}

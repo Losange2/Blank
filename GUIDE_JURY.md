@@ -11,16 +11,25 @@ Depuis la racine du dépôt, lancer `php -S 127.0.0.1:8000`, puis ouvrir <http:/
 - Sélectionner un objet dans la liste pour afficher le chemin qui y mène. Les objets trouvés rejoignent l’album.
 - Les dates jusqu’en 2025 correspondent aux repères historiques de la collection. Les cartes de 2026 à 2046 portent la mention **Projection imaginée** : elles illustrent des possibilités, pas des faits établis.
 - Dans le casino, s’approcher de l’unique table et appuyer sur **E** pour ouvrir WhiteJan. Le solde affiché est fictif et ne peut pas être converti en argent.
+- Le portefeuille commence à **1 000 € fictifs**. Chaque point du Laser Game ou du casse-site ajoute **1 € fictif**; WhiteJan dépense et fait gagner le même solde dans ce navigateur.
 
 ## Quête 2 : Labyrinthe des Portes
 
-Ouvrir <http://127.0.0.1:8000/labyrinthe-portes.html>, saisir un pseudo (14 caractères maximum) et choisir un mode. Les classements sont enregistrés dans le navigateur utilisé.
+Ouvrir <http://127.0.0.1:8000/labyrinthe-portes.html>, ou entrer dans le casino depuis la visite et appuyer sur **E** près de sa porte. Saisir un pseudo (14 caractères maximum) et choisir un mode. Les classements sont enregistrés dans le navigateur utilisé. Le bouton « Retour au musée » ramène au casino.
 
 **Commandes :** flèches, ZQSD ou WASD pour marcher; Espace ou clic pour tirer; P ou Échap pour mettre en pause; M pour couper ou rétablir le son.
 
 **Modes :** Classique (150 secondes, 10 monstres), Chaos (90 secondes, 18 monstres et effets renouvelés rapidement), Sprint (franchir 20 portes le plus vite possible).
 
 **Effets des portes :** le résultat est aléatoire et la couleur de la porte ne l’annonce pas. Les portes peuvent modifier le score ou le temps, inverser les commandes ou les points, téléporter le joueur, accélérer ou ralentir le déplacement, modifier les tirs, donner un bouclier ou un bonus, changer l’affichage ou déclencher une surprise sonore et visuelle. Les monstres et les murs peuvent aussi être affectés. Certaines portes accordent des points ou du temps; d’autres en retirent.
+
+## Quête 1 : loader Litha
+
+La démonstration locale se trouve dans `quetes/litha-loader/index.html`. Elle propose un chargement de durée inconnue et une progression simulée. Dans une intégration, appeler `start()`, puis `setProgress(valeur)` si le service fournit une progression, et `stop()` à la fin ou à l’annulation.
+
+## Quête 3 : casse-site Capgemini
+
+Depuis l’accueil ou la visite, appuyer sur **Jouer au casse-site**. Déplacer la raquette avec les flèches ou la souris; appuyer sur **Espace** ou cliquer pour lancer la balle. Les éléments visibles de la page deviennent des cibles, à casser par niveaux. **Échap** arrête la partie. Les bonus modifient la raquette, les balles ou le score; des paliers de score donnent des récompenses.
 
 ## Quête 4 : Pingu
 
@@ -34,5 +43,4 @@ WhiteJan est l’unique jeu de cartes du casino. Le joueur choisit une mise virt
 
 - Ajouter le lien de la démonstration hébergée et le lien Git de l’équipe.
 - Vérifier les consignes de dépôt propres aux quêtes choisies.
-- Le casse-site Capgemini est développé sur une autre branche selon l’équipe; cette version du dépôt ne le contient pas.
-- Le loader café Litha n’est pas inclus dans cette version.
+- Publier le paquet npm Litha et préparer sa vidéo de présentation de 60 secondes si cette quête est choisie.

@@ -1,0 +1,39 @@
+.litha-loader {
+  width: min(92vw, 520px);
+  max-width: none;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #d6bd94;
+  border-radius: 22px;
+  color: #242a2c;
+  background: #fffaf1;
+  box-shadow: 0 24px 80px #07131dcc;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+.litha-loader::backdrop { background: #091622bd; backdrop-filter: blur(4px); }
+.litha-loader.is-fallback-open { position: fixed; inset: 0; z-index: 1000; display: grid; max-width: none; max-height: none; margin: auto; place-items: center; background: #091622bd; }
+.is-fallback-open .litha-loader__panel { width: min(92vw, 520px); border: 1px solid #d6bd94; border-radius: 22px; background: #fffaf1; box-shadow: 0 24px 80px #07131dcc; }
+.litha-loader__panel { position: relative; padding: 32px clamp(20px, 6vw, 44px) 28px; text-align: center; }
+.litha-loader__close { position: absolute; top: 12px; right: 14px; width: 40px; height: 40px; border: 0; border-radius: 50%; color: #24313a; background: #efe7d9; font-size: 26px; cursor: pointer; }
+.litha-loader__eyebrow { margin: 0; color: #755c38; font-size: .75rem; font-weight: 800; letter-spacing: .16em; }
+.litha-loader__title { margin: 8px 0 4px; font: 700 clamp(1.5rem, 5vw, 2rem)/1.2 Georgia, serif; }
+.litha-loader__description { margin: 0; color: #515c61; }
+.litha-machine { position: relative; width: 180px; height: 170px; margin: 22px auto 18px; }
+.litha-machine__body { position: absolute; top: 0; left: 28px; width: 124px; height: 132px; border: 5px solid #27363d; border-radius: 17px 17px 10px 10px; background: linear-gradient(110deg, #f8f6f0 0 38%, #d8dedc 39% 100%); box-shadow: inset -8px 0 #bac4c1, 0 8px 0 #8e9a98; }
+.litha-machine__brand { position: absolute; top: 12px; left: 0; width: 100%; color: #27363d; font-size: 12px; font-weight: 900; letter-spacing: .16em; }
+.litha-machine__screen { position: absolute; top: 39px; left: 41px; width: 35px; height: 19px; border: 2px solid #34474a; border-radius: 4px; background: #8db4a6; }
+.litha-machine__nozzle { position: absolute; bottom: -7px; left: 54px; width: 16px; height: 14px; border-radius: 0 0 5px 5px; background: #45575a; }
+.litha-machine__drop { position: absolute; z-index: 1; bottom: -31px; left: 60px; width: 5px; height: 24px; transform: scaleY(0); transform-origin: top; border-radius: 0 0 5px 5px; background: #6a3d24; }
+.litha-cup { position: absolute; right: 13px; bottom: 1px; width: 72px; height: 38px; overflow: hidden; border: 4px solid #34434a; border-top: 0; border-radius: 0 0 13px 13px; background: #fff; }
+.litha-cup::after { position: absolute; top: 3px; right: -15px; width: 25px; height: 23px; border: 4px solid #34434a; border-left: 0; border-radius: 0 12px 12px 0; content: ''; }
+.litha-cup__coffee { position: absolute; inset: 100% 0 0; background: linear-gradient(#7a4829, #3c241b); }
+.is-running .litha-machine__drop { animation: litha-pour .6s ease-in-out infinite alternate; }
+.is-running .litha-cup__coffee { animation: litha-fill 12s linear infinite; }
+.litha-loader__progress { display: block; width: 100%; height: 10px; accent-color: #527967; }
+.litha-loader__status { min-height: 1.5em; margin: 8px 0 14px; color: #39494e; font-weight: 650; }
+.litha-loader__stop { min-height: 44px; padding: 9px 22px; border: 0; border-radius: 10px; color: #fff; background: #304d43; font: inherit; font-weight: 700; cursor: pointer; }
+.litha-loader button:focus-visible { outline: 3px solid #a34a24; outline-offset: 3px; }
+@keyframes litha-pour { to { transform: scaleY(1); } }
+@keyframes litha-fill { to { inset-block-start: 12%; } }
+@media (max-width: 420px) { .litha-loader__panel { padding-top: 28px; } .litha-machine { transform: scale(.9); margin-block: 10px; } }
+@media (prefers-reduced-motion: reduce) { .is-running .litha-machine__drop, .is-running .litha-cup__coffee { animation: none; } .litha-machine__drop { transform: scaleY(1); } .litha-cup__coffee { inset-block-start: 45%; } }

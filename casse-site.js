@@ -115,6 +115,7 @@
   let previousTime = 0;
   let lastFocus = null;
   let currentDepth = null;
+  let rewardPaid = false;
 
   // Les éléments sont cassés par profondeur : les enfants avant leurs parents.
   function collectRemainingTargets() {
@@ -490,7 +491,9 @@
 
   function finish(title, text) {
     playing = false;
-    status.textContent = `${title} ${text}`;
+    const reward = rewardPaid ? 0 : (window.MuseumWallet?.creditScore(score) || 0);
+    rewardPaid = true;
+    status.textContent = `${title} ${text} Gain : ${reward} € fictifs (1 point = 1 €).`;
     draw();
   }
 
@@ -589,6 +592,7 @@
     // Les points du carrousel disparaissent ensemble dès le début du jeu.
     removeElements([...document.querySelectorAll('.slide-dot')]);
     score = 0;
+    rewardPaid = false;
     lives = GAME.startingLives;
     currentDepth = null;
     bonuses.length = 0;
@@ -625,6 +629,11 @@
 
   // Arrête le jeu, mais conserve les éléments déjà cassés.
   function stopGame() {
+    if (playing && !rewardPaid && score > 0) {
+      const reward = window.MuseumWallet?.creditScore(score) || 0;
+      rewardPaid = true;
+      status.textContent = `Partie arrêtée. Gain : ${reward} € fictifs (1 point = 1 €).`;
+    }
     playing = false;
     cancelAnimationFrame(frame);
     canvas.hidden = true;

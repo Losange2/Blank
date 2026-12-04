@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6efe3">
+    <title>Démo du loader Litha</title>
+    <link rel="stylesheet" href="litha-loader.css">
+    <style>
+      body { max-width: 760px; margin: 0 auto; padding: 48px 20px; color: #26343a; background: #f6efe3; font: 16px/1.6 system-ui, sans-serif; }
+      h1 { font: 700 clamp(2rem, 7vw, 3.5rem)/1.1 Georgia, serif; }
+      button { min-height: 46px; margin: 6px 6px 6px 0; padding: 10px 16px; border: 0; border-radius: 10px; color: white; background: #304d43; font: inherit; font-weight: 700; cursor: pointer; }
+      button:focus-visible { outline: 3px solid #a34a24; outline-offset: 3px; }
+    </style>
+    <script src="litha-loader.js" defer></script>
+    <script src="demo.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <p>LITHA ESPRESSO · QUÊTE PARTENAIRE</p>
+      <h1>Un chargement qui prend son temps.</h1>
+      <p>Cette démonstration montre un chargement sans durée connue et une progression simulée de 0 à 100 %. Le composant peut être piloté depuis JavaScript.</p>
+      <button id="indeterminate" type="button">Démarrer sans durée connue</button>
+      <button id="progress" type="button">Simuler une progression</button>
+      <p id="demo-status" role="status" aria-live="polite"></p>
+    </main>
+  </body>
+</html>

@@ -28,11 +28,14 @@ function showResult(){
  $('resmode').textContent=M.ico+' Mode '+M.n+' — '+r.n;
  const o=$('res');o.textContent='';
  const L=r.m==='sprint'?[['Temps',r.t+' s'],['Portes',r.d],['Score',r.s]]:[['Score',r.s],['Portes',r.d]];
+ const reward=r.reward||0;
+ L.push(['Argent fictif gagné',reward+' €']);
  L.push(['Monstres',r.k],['Combo max','×'+r.c],['Murs détruits',r.w],['Tirs',r.sh]);
  L.forEach(([a,b])=>{const d=document.createElement('div');d.className='stat';d.textContent=a;const s=document.createElement('b');s.textContent=b;d.prepend(s);o.appendChild(d)});
  $('rec').textContent=r.rec?'🏆 Nouveau record personnel !':''}
 window.endGame=function(r){
  r.n=pseudo;
+ r.reward=window.MuseumWallet?.creditScore(r.s)||0;
  const prev=load().filter(x=>x.m===r.m&&(r.m!=='sprint'||x.win));
  r.rec=r.m==='sprint'?(r.win&&prev.every(x=>x.t>r.t)):(r.s>0&&prev.every(x=>x.s<r.s));
  lastRes=r;const a=load();a.push({n:r.n,m:r.m,s:r.s,d:r.d,k:r.k,c:r.c,w:r.w,sh:r.sh,t:r.t,win:r.win});save(a.slice(-400));

@@ -5,12 +5,18 @@ $couleurs=["coeur","carreau","trefle","pique"];$valeurs=range(1,13);
 $_SESSION['solde'] ??= 1000;
 $_SESSION['inGame'] ??= false;
 $_SESSION['csrf_token'] ??= bin2hex(random_bytes(32));
+$soldeSynchronise = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $jetonRecu = $_POST['csrf_token'] ?? '';
     if (!is_string($jetonRecu) || !hash_equals($_SESSION['csrf_token'], $jetonRecu)) {
         http_response_code(400);
         exit('Requête invalide. Rechargez la page et réessayez.');
+    }
+    $soldeRecu = $_POST['wallet_sync'] ?? null;
+    if (is_string($soldeRecu) && ctype_digit($soldeRecu) && strlen($soldeRecu) <= 9) {
+        $_SESSION['solde'] = min(10000000, (int)$soldeRecu);
+        $soldeSynchronise = true;
     }
 }
 
@@ -29,13 +35,13 @@ function nouvelleManche(){
 }
 
 if(isset($_POST['start'])){
- $_SESSION['inGame']=true;$_SESSION['solde']=1000;$_SESSION['miseChoisie']=false;
+ $_SESSION['inGame']=true;$_SESSION['miseChoisie']=false;
  unset($_SESSION['visible'],$_SESSION['cachee'],$_SESSION['indice'],$_SESSION['miseActuelle'],$_SESSION['roundTermine']);
 }
 
 if(isset($_POST['fin'])||isset($_POST['rejouer'])){
  if(isset($_POST['fin'])){
-  $_SESSION['inGame']=false;$_SESSION['solde']=1000;
+  $_SESSION['inGame']=false;
   unset($_SESSION['visible'],$_SESSION['cachee'],$_SESSION['indice'],$_SESSION['miseActuelle'],$_SESSION['miseChoisie'],$_SESSION['roundTermine']);
  }else{
   $_SESSION['miseChoisie']=false;
@@ -91,6 +97,7 @@ if(isset($_POST['choix'])&&$_SESSION['inGame']&&!empty($_SESSION['miseChoisie'])
 }
 
 $sonARejouer=$_SESSION['son']??null;unset($_SESSION['son']);
+$walletAction = $soldeSynchronise && (isset($_POST['start']) || isset($_POST['fin']) || isset($_POST['rejouer']) || isset($_POST['selection_mise']) || isset($_POST['mise_custom']) || isset($_POST['choix']));
 function afficherCarte($carte){echo'<img src="images/cartes/'.htmlspecialchars($carte['nom']).'.jpg" alt="Carte '.htmlspecialchars($carte['nom']).'">';}
 function couleurCarte($couleur){
  return in_array($couleur,["coeur","carreau"])?"rouge":"noire";
@@ -103,9 +110,10 @@ function couleurCarte($couleur){
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="whitejan.css">
+    <link rel="stylesheet" href="museum-wallet.css">
     <title>WhiteJan</title>
 </head>
-<body data-son="<?php echo htmlspecialchars($sonARejouer ?? ''); ?>">
+<body data-son="<?php echo htmlspecialchars($sonARejouer ?? '', ENT_QUOTES, 'UTF-8'); ?>" data-wallet-balance="<?= (int)$_SESSION['solde'] ?>" data-wallet-action="<?= $walletAction ? '1' : '0' ?>" data-wallet-csrf="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
 <header>
     <h1>White<span class="title-span">Jan</span></h1>
     <a href="visite.html" class="bouton-labyrinthe">Retour au musée</a>
@@ -226,7 +234,29 @@ function couleurCarte($couleur){
     <?php endif; ?>
 </main>
 
+<script src="museum-wallet.js"></script>
 <script>
+const wallet = window.MuseumWallet;
+const pageBalance = Number(document.body.dataset.walletBalance);
+const csrfToken = document.body.dataset.walletCsrf;
+const balanceLabel = document.querySelector('.barre-solde strong');
+if (wallet && document.body.dataset.walletAction === '1') wallet.setBalance(pageBalance);
+if (wallet && document.body.dataset.walletAction !== '1' && wallet.getBalance() !== pageBalance) {
+    const body = new URLSearchParams({ csrf_token: csrfToken, wallet_sync: String(wallet.getBalance()) });
+    fetch('whitejan.php', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body })
+        .then(response => { if (response.ok) location.reload(); });
+}
+if (balanceLabel && wallet) balanceLabel.textContent = `Solde fictif : ${wallet.getBalance()} €`;
+document.querySelectorAll('form[method="post"]').forEach(form => {
+    let balanceInput = form.querySelector('[name="wallet_sync"]');
+    if (!balanceInput) {
+        balanceInput = document.createElement('input');
+        balanceInput.type = 'hidden';
+        balanceInput.name = 'wallet_sync';
+        form.append(balanceInput);
+    }
+    form.addEventListener('submit', () => { if (wallet) balanceInput.value = String(wallet.getBalance()); });
+});
 const ac=new(window.AudioContext||window.webkitAudioContext)();
 function note(f,d,t,v=.08,type='sine'){const o=ac.createOscillator(),g=ac.createGain();o.type=o.type==='sine'?type:'sine';o.frequency.setValueAtTime(f,d);g.gain.setValueAtTime(v,d);g.gain.exponentialRampToValueAtTime(.001,d+t);o.connect(g);g.connect(ac.destination);o.start(d);o.stop(d+t)}
 async function play(){if(ac.state==='suspended')await ac.resume();const n=ac.currentTime,e=document.body.dataset.son;if(e==='mise')[[900,.07,'triangle'],[1350,.11,'triangle'],[1800,.13,'sine']].forEach((x,i)=>note(x[0],n+i*.07,x[1],.06,x[2]));if(e==='gain')[523,659,784,1047].forEach((f,i)=>note(f,n+i*.09,.24,.06,'triangle'));if(e==='perte'){note(260,n,.22,.08,'sawtooth');note(180,n+.18,.32,.07,'sawtooth')}}

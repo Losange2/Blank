@@ -330,6 +330,7 @@ h2 { margin-bottom: 7px; font: 700 clamp(25px, 3vw, 34px)/1.2 'Segoe UI', Arial,
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
+
 /* Casse-site : commandes, affichage du score et effets sur la page. */
 .casse-site-launcher,
 .casse-site-stop {
