@@ -19,6 +19,7 @@
       <nav class="main-nav" aria-label="Navigation principale">
         <a href="index.html" class="nav-link">Accueil</a>
         <a href="index.html#objets" class="nav-link">Les objets</a>
+        <a href="index.html#album" class="nav-link">Album</a>
         <a href="visite.html" class="nav-link is-current" aria-current="page">Visiter le musée</a>
       </nav>
       <a class="button button-small" href="index.html#objets">Voir les collections <span aria-hidden="true">↗</span></a>
@@ -30,26 +31,32 @@
           <div>
             <p class="eyebrow">PRENEZ VOTRE TEMPS</p>
             <h1 class="visit-page-title" id="visit-title">Promenez-vous dans le musée</h1>
-            <p class="section-intro">Le musée est composé surtout de couloirs en tapis rouge, avec des croisements de temps en temps. Les murs sont en marbre; les grandes pièces sont exposées sur des socles protégés par des barrières.</p>
+            <p class="section-intro">Suivez le grand couloir en tapis rouge, puis explorez les galeries latérales aux murs de marbre. Les grandes œuvres occupent le centre des croisements, avec deux cases libres de chaque côté. Choisissez un objet dans la liste pour tracer un chemin jusqu’à lui.</p>
           </div>
           <div class="visit-badge"><span class="status-dot"></span> Visite libre</div>
         </div>
 
-        <div class="visit-layout">
+        <div class="visit-layout" id="visit-layout">
           <div class="map-column">
-            <div class="map-topline"><span>PLAN DU MUSÉE</span><span>Couloirs · tapis rouge · marbre</span></div>
-            <div class="museum-map" id="museum-map" tabindex="0" role="application" aria-label="Plan interactif du musée. Utilisez les flèches du clavier pour vous déplacer.">
-              <div class="map-visitor" id="map-visitor" aria-label="Votre position"><span class="avatar-shadow" aria-hidden="true"></span><span class="avatar-head" aria-hidden="true"></span><span class="avatar-body" aria-hidden="true"></span></div>
-              <div class="map-markers" id="map-markers"></div>
+            <div class="map-topline"><span>PLAN DU MUSÉE</span><span>Galeries latérales · murs de marbre · tapis rouge</span><button class="fullscreen-button" id="fullscreen-toggle" type="button" aria-label="Afficher la visite en plein écran" aria-pressed="false">⛶ Plein écran</button></div>
+            <div class="museum-map" id="museum-map" tabindex="0" role="application" aria-label="Plan interactif du musée. Utilisez les flèches pour vous déplacer et E près d’un objet ou d’un indice pour interagir.">
+              <div class="map-world" id="map-world">
+                <div class="map-markers" id="map-markers"></div>
+                <svg class="route-layer" id="route-layer" viewBox="0 0 23 15" preserveAspectRatio="none" aria-hidden="true"><polyline class="route-halo" id="route-halo"></polyline><polyline class="route-path" id="route-path"></polyline><circle class="route-destination" id="route-destination" r=".58" visibility="hidden"></circle></svg>
+              </div>
+              <div class="map-visitor" id="map-visitor" aria-label="Votre position"><span class="avatar-shadow" aria-hidden="true"></span><span class="avatar-head" aria-hidden="true"></span><span class="avatar-body" aria-hidden="true"></span><span class="avatar-leg avatar-leg-left" aria-hidden="true"></span><span class="avatar-leg avatar-leg-right" aria-hidden="true"></span></div>
+              <div class="interaction-prompt" id="interaction-prompt" role="status" aria-live="polite" hidden><kbd>E</kbd><span id="interaction-prompt-label"></span></div>
+              <div class="penguin-dialogue" id="penguin-dialogue" role="status" aria-live="polite" hidden></div>
             </div>
             <div class="map-footer">
-              <p id="visit-status" aria-live="polite">Cliquez sur le plan, puis explorez avec les flèches du clavier.</p>
+              <p id="visit-status" aria-live="polite">Cliquez sur le plan, utilisez les flèches pour marcher et E près d’un objet ou d’un indice pour interagir.</p>
               <div class="direction-pad" aria-label="Commandes de déplacement">
                 <button type="button" data-move="up" aria-label="Aller vers le haut">↑</button>
                 <button type="button" data-move="left" aria-label="Aller vers la gauche">←</button>
                 <button type="button" data-move="down" aria-label="Aller vers le bas">↓</button>
                 <button type="button" data-move="right" aria-label="Aller vers la droite">→</button>
               </div>
+              <button class="sprint-toggle" id="sprint-toggle" type="button" aria-pressed="false" aria-label="Activer le sprint">⚡ Sprinter</button>
             </div>
           </div>
 
@@ -57,19 +64,34 @@
             <div class="aside-title"><span class="aside-icon" aria-hidden="true">⌖</span><div><h2>Votre visite</h2><p>Exploration à votre rythme</p></div></div>
             <div class="legend-list">
               <div class="legend-item"><span class="legend-symbol visitor-symbol" aria-hidden="true">●</span><div><strong>Vous</strong><small>Votre position sur le plan</small></div></div>
-              <div class="legend-item"><span class="legend-symbol object-symbol" aria-hidden="true">✦</span><div><strong>Objet du musée</strong><small>50 objets placés au hasard</small></div></div>
-              <div class="legend-item"><span class="legend-symbol wall-object-symbol" aria-hidden="true">▣</span><div><strong>Objet mural</strong><small>Présenté sur un panneau</small></div></div>
+              <div class="legend-item"><span class="legend-symbol object-symbol" aria-hidden="true">✦</span><div><strong>Objet mural</strong><small>Présenté sur les murs près des croisements</small></div></div>
               <div class="legend-item"><span class="legend-symbol barrier-symbol" aria-hidden="true">▤</span><div><strong>Grande pièce</strong><small>Sur socle, protégée par des barrières</small></div></div>
-              <div class="legend-item"><span class="legend-symbol room-symbol" aria-hidden="true">▧</span><div><strong>Fiche d’objet</strong><small>Appuyez sur Entrée à proximité</small></div></div>
+              <div class="legend-item"><span class="legend-symbol hint-symbol" aria-hidden="true">?</span><div><strong>Carte-indice</strong><small>Choisissez un objet : le trait vous y guide</small></div></div>
+              <div class="legend-item"><span class="legend-symbol route-symbol" aria-hidden="true">〰</span><div><strong>Itinéraire</strong><small>Trait lumineux jusqu’à l’objet choisi</small></div></div>
+              <div class="legend-item"><span class="legend-symbol room-symbol" aria-hidden="true">▧</span><div><strong>Fiche d’objet</strong><small>Appuyez sur E à proximité</small></div></div>
             </div>
+            <section class="route-controls" aria-label="Guidage vers un objet">
+              <label for="route-target">Choisir un objet à visiter</label>
+              <select id="route-target"><option value="">Sélectionnez un objet…</option></select>
+              <div class="route-actions"><button class="button button-small" id="route-start" type="button">Tracer le chemin</button><button class="route-clear" id="route-clear" type="button">Effacer</button></div>
+              <p id="route-status" aria-live="polite">Le tracé vous guidera de salle en salle.</p>
+            </section>
             <div class="object-detail" id="object-detail" aria-live="polite">
               <p class="detail-kicker">FICHE DE DÉCOUVERTE</p>
               <div class="detail-art" id="detail-art" aria-hidden="true">✦</div>
               <h3 id="detail-title">Choisissez un objet</h3>
               <p class="detail-meta" id="detail-meta">Une collection à explorer</p>
+              <p class="source-link-wrap" id="detail-image-credit-wrap" hidden>Image : <a id="detail-image-credit" target="_blank" rel="license noopener noreferrer"></a></p>
               <p class="detail-description" id="detail-description">Sélectionnez un symbole sur le plan ou approchez-vous d’un objet pour en lire l’histoire.</p>
             </div>
-            <p class="keyboard-hint"><span aria-hidden="true">↑ ↓ ← →</span> Déplacement au clavier</p>
+            <section class="quest-panel" aria-labelledby="quest4-title">
+              <p class="detail-kicker">QUÊTE 4 · KPS</p>
+              <h3 id="quest4-title">Le pingouin prend la page</h3>
+              <p id="quest4-status" aria-live="polite">Un pingouin discret se promène dans le musée. Approche-toi de lui et appuie sur E.</p>
+              <p class="album-progress" id="album-progress" aria-live="polite">0 / 50 objets découverts</p>
+              <a class="text-link" href="index.html#album">Ouvrir mon album</a>
+            </section>
+            <p class="keyboard-hint"><span aria-hidden="true">↑ ↓ ← →</span> Flèches pour marcher · Maj pour sprinter · E près d’un objet ou d’un indice</p>
           </aside>
         </div>
       </section>
@@ -81,11 +103,23 @@
       <a class="text-link" href="index.html">Retour à l’accueil</a>
     </footer>
 
+    <dialog class="object-dialog hint-dialog" id="hint-dialog" aria-labelledby="hint-title">
+      <form method="dialog"><button class="dialog-close" aria-label="Fermer">×</button></form>
+      <p class="detail-kicker">CARTE-INDICE</p>
+      <h2 id="hint-title">Quel objet cherchez-vous ?</h2>
+      <p>Choisissez un objet de la collection. La carte le repérera sur le plan.</p>
+      <label for="hint-target">Objet recherché</label>
+      <select id="hint-target"><option value="">Sélectionnez un objet…</option></select>
+      <div class="hint-actions"><button class="button" id="hint-submit" type="button">Révéler l’indice</button><button class="route-clear" id="hint-cancel" type="button">Annuler</button></div>
+      <p id="hint-feedback" aria-live="polite"></p>
+    </dialog>
+
     <dialog class="object-dialog" id="object-dialog" aria-labelledby="dialog-title">
       <form method="dialog"><button class="dialog-close" aria-label="Fermer la fiche">×</button></form>
       <p class="detail-kicker" id="dialog-meta"></p>
       <div class="dialog-art" id="dialog-art" aria-hidden="true"></div>
       <h2 id="dialog-title"></h2>
+      <p class="source-link-wrap" id="dialog-image-credit-wrap" hidden>Image : <a id="dialog-image-credit" target="_blank" rel="license noopener noreferrer"></a></p>
       <p id="dialog-description"></p>
       <p class="source-link-wrap" id="dialog-source-wrap" hidden>Source : <a id="dialog-source" target="_blank" rel="noopener noreferrer"></a></p>
       <button class="button dialog-done" id="dialog-done" type="button">Continuer la visite</button>

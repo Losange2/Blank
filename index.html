@@ -19,6 +19,7 @@
       <nav class="main-nav" aria-label="Navigation principale">
         <a href="index.html" class="nav-link is-current" aria-current="page">Accueil</a>
         <a href="#objets" class="nav-link">Les objets</a>
+        <a href="#album" class="nav-link">Album</a>
         <a href="visite.html" class="nav-link">Visiter le musée</a>
       </nav>
       <a class="button button-small" href="visite.html">Commencer la visite <span aria-hidden="true">↗</span></a>
@@ -65,6 +66,18 @@
         <p class="board-status" id="board-status" aria-live="polite"></p>
         <div class="card-board" id="object-grid" aria-label="Collection de fiches d’objets mélangées"></div>
       </section>
+
+      <section class="album-section page-width" id="album" aria-labelledby="album-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SOUVENIRS DE VISITE</p>
+            <h2 id="album-title">Mon album de découvertes</h2>
+            <p class="section-intro">Les objets que tu as trouvés dans le musée apparaîtront ici.</p>
+          </div>
+          <p class="album-progress" id="album-progress" aria-live="polite">0 / 50 objets découverts</p>
+        </div>
+        <div class="album-grid" id="album-grid" aria-live="polite"></div>
+      </section>
     </main>
 
     <footer class="site-footer page-width">
@@ -78,6 +91,7 @@
       <p class="detail-kicker" id="dialog-meta"></p>
       <div class="dialog-art" id="dialog-art" aria-hidden="true"></div>
       <h2 id="dialog-title"></h2>
+      <p class="source-link-wrap" id="dialog-image-credit-wrap" hidden>Image : <a id="dialog-image-credit" target="_blank" rel="license noopener noreferrer"></a></p>
       <p id="dialog-description"></p>
       <p class="source-link-wrap" id="dialog-source-wrap" hidden>Source : <a id="dialog-source" target="_blank" rel="noopener noreferrer"></a></p>
       <button class="button dialog-done" id="dialog-done" type="button">Continuer la visite</button>

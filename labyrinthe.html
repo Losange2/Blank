@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101c2c">
+    <meta name="description" content="Explorez le labyrinthe secret derrière le casino du musée.">
+    <title>Le labyrinthe — Musée de demain</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="labyrinthe.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Musée de demain, accueil">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span><strong>Musée de demain</strong><small>Les réussites de l’Humanité</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="index.html" class="nav-link">Accueil</a>
+        <a href="visite.html" class="nav-link">Retour au musée</a>
+      </nav>
+    </header>
+
+    <main class="maze-main page-width" id="contenu">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PASSAGE SECRET · SALLE DU CASINO</p>
+          <h1 class="visit-page-title">Le labyrinthe</h1>
+          <p class="section-intro">Trouve la sortie au milieu des murs de marbre. Le plan change à chaque visite.</p>
+        </div>
+      </div>
+      <div class="maze-layout">
+        <div class="maze-board-wrap">
+          <div class="maze-board" id="maze-board" role="grid" aria-label="Labyrinthe à parcourir"></div>
+        </div>
+        <section class="maze-help" aria-labelledby="maze-help-title">
+          <h2 id="maze-help-title">Comment jouer</h2>
+          <p>Utilise les flèches du clavier pour avancer. Sur téléphone, utilise les boutons.</p>
+          <p class="maze-status" id="maze-status" role="status" aria-live="polite">Trouve le drapeau 🏁 pour atteindre la sortie.</p>
+          <div class="maze-pad" aria-label="Commandes du labyrinthe">
+            <button type="button" data-maze-move="up" aria-label="Aller vers le haut">↑</button>
+            <button type="button" data-maze-move="left" aria-label="Aller vers la gauche">←</button>
+            <button type="button" data-maze-move="down" aria-label="Aller vers le bas">↓</button>
+            <button type="button" data-maze-move="right" aria-label="Aller vers la droite">→</button>
+          </div>
+          <a class="button maze-return" href="visite.html">Retourner au casino</a>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer page-width">
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">M</span><span><strong>Musée de demain</strong><small>Les réussites de l’Humanité</small></span></a>
+      <p>Un musée imaginaire, ouvert à toutes et à tous.</p>
+    </footer>
+  </body>
+</html>
