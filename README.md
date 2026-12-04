@@ -21,7 +21,7 @@ Les quêtes sont facultatives par rapport au projet national. Dans ce dépôt, l
 - **Labyrinthe des Portes (`labyrinthe-portes.html`)** : modes de jeu, portes à effets, score, chronomètre, pseudo et classement serveur avec secours local. Les règles et les effets sont décrits sur la page.
 - **Loader Litha (`quetes/litha-loader/`)** : composant de chargement modal réutilisable, avec animation, arrêt JavaScript, progression optionnelle et réduction des animations. La démo locale est dans `quetes/litha-loader/index.html`.
 - **Casse-site Capgemini (`casse-site.js`)** : casse-briques qui transforme les éléments visibles de la page en cibles. Le jeu est accessible depuis l’accueil et la visite.
-- **Casino — WhiteJan (`whitejan.html`, `whitejan.js`)** : un seul jeu de cartes en HTML/CSS/JavaScript. L’algorithme compte les cartes encore possibles et calcule les probabilités présentées au joueur. Le solde est fictif et n’a aucune valeur monétaire.
+- **Casino — WhiteJan (`whitejan.html`, `whitejan.js`)** : jeu de cartes et, lorsque le solde est épuisé, trois mini-jeux de secours (pile ou face, dé de la chance, coffre mystère). L’algorithme du jeu de cartes calcule les probabilités; les gains restent fictifs.
 
 Dans les jeux, chaque point marqué au Laser Game, au casse-site ou avec Pingu ajoute **1 € fictif** au portefeuille du même navigateur. Le solde de départ est de 1 000 € fictifs; WhiteJan utilise ensuite ce portefeuille commun pour les mises et gains. Les résultats restent locaux au navigateur et n’ont aucune valeur monétaire réelle.
 
