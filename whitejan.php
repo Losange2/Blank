@@ -4,6 +4,15 @@ session_start();
 $couleurs=["coeur","carreau","trefle","pique"];$valeurs=range(1,13);
 $_SESSION['solde'] ??= 1000;
 $_SESSION['inGame'] ??= false;
+$_SESSION['csrf_token'] ??= bin2hex(random_bytes(32));
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $jetonRecu = $_POST['csrf_token'] ?? '';
+    if (!is_string($jetonRecu) || !hash_equals($_SESSION['csrf_token'], $jetonRecu)) {
+        http_response_code(400);
+        exit('Requête invalide. Rechargez la page et réessayez.');
+    }
+}
 
 function creerDeck(){
  global $couleurs,$valeurs;$deck=[];
@@ -36,7 +45,11 @@ if(isset($_POST['fin'])||isset($_POST['rejouer'])){
 }
 
 if((isset($_POST['selection_mise'])||isset($_POST['mise_custom']))&&$_SESSION['inGame']&&empty($_SESSION['miseChoisie'])){
- $mise=isset($_POST['mise_custom'])&&trim($_POST['mise_custom'])!==''?filter_var($_POST['mise_custom'],FILTER_VALIDATE_INT):(isset($_POST['selection_mise'])?(int)$_POST['selection_mise']:false);
+ $misePersonnalisee = $_POST['mise_custom'] ?? null;
+ $miseSelectionnee = $_POST['selection_mise'] ?? null;
+ $mise = is_string($misePersonnalisee) && trim($misePersonnalisee) !== ''
+  ? filter_var($misePersonnalisee, FILTER_VALIDATE_INT)
+  : (is_string($miseSelectionnee) && ctype_digit($miseSelectionnee) ? (int)$miseSelectionnee : false);
  $mises=[];foreach([1,2.5,5,10]as$p){$v=max(1,(int)round($_SESSION['solde']*$p/100));if(!in_array($v,$mises,true))$mises[]=$v;}if($_SESSION['solde']>0)$mises[]=$_SESSION['solde'];
  if($mise!==false&&$mise>0&&$mise<=$_SESSION['solde']&&(in_array($mise,$mises,true)||isset($_POST['mise_custom']))){
   $_SESSION['solde']-=$mise;$_SESSION['miseActuelle']=$mise;$_SESSION['animationSolde']='debit';$_SESSION['variationSolde']='-'.$mise;$_SESSION['son']='mise';nouvelleManche();
@@ -64,7 +77,12 @@ function creerOptions($visible,$deck){
 }
 
 if(isset($_POST['choix'])&&$_SESSION['inGame']&&!empty($_SESSION['miseChoisie'])&&!$_SESSION['roundTermine']){
- $choix=$_POST['choix'];$v=$_SESSION['visible'];$c=$_SESSION['cachee'];
+ $choix = $_POST['choix'];
+ if (!is_string($choix) || !isset($_SESSION['options'][$choix])) {
+  http_response_code(400);
+  exit('Choix de carte invalide.');
+ }
+ $v=$_SESSION['visible'];$c=$_SESSION['cachee'];
  $gagne=["superieure"=>$c["valeur"]>$v["valeur"],"inferieure"=>$c["valeur"]<$v["valeur"],"egalite_valeur"=>$c["valeur"]==$v["valeur"],"egalite_signe"=>$c["couleur"]==$v["couleur"],"egalite_couleur"=>$c["valeur"]==$v["valeur"]&&couleurCarte($c["couleur"])==couleurCarte($v["couleur"])][$choix]??false;
  $_SESSION['choixJoue']=$choix;
  if($gagne){$gain=(int)round($_SESSION['miseActuelle']*$_SESSION['options'][$choix]['gain']);$_SESSION['solde']+=$gain;$_SESSION['animationSolde']='gain';$_SESSION['variationSolde']='+'.$gain;$_SESSION['son']='gain';$_SESSION['resultat']='Gagné !';}
@@ -90,7 +108,7 @@ function couleurCarte($couleur){
 <body data-son="<?php echo htmlspecialchars($sonARejouer ?? ''); ?>">
 <header>
     <h1>White<span class="title-span">Jan</span></h1>
-    <a href="labyrinthe.html" class="bouton-labyrinthe">Labyrinthe</a>
+    <a href="visite.html" class="bouton-labyrinthe">Retour au musée</a>
 </header>
 
 <main>
@@ -98,8 +116,10 @@ function couleurCarte($couleur){
         <section class="menu-jeu">
             <p class="sous-titre">Prédisez la relation entre les deux cartes</p>
             <form method="post">
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
                 <button class="bouton-principal" type="submit" name="start">Commencer la partie</button>
             </form>
+            <p class="choix-info">Jeu de démonstration : le solde est fictif et n’a aucune valeur monétaire.</p>
         </section>
     <?php else : ?>
         <section class="table-jeu">
@@ -115,6 +135,7 @@ function couleurCarte($couleur){
                     <h2>Choisissez votre mise</h2>
                     <p>La mise sera retirée du solde avant la révélation des cartes.</p>
                     <form method="post" class="form-jeu">
+                        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
                         <fieldset>
                             <div class="mises">
                                 <?php
@@ -171,6 +192,7 @@ function couleurCarte($couleur){
 
                 <?php if (!$_SESSION['roundTermine']) : ?>
                     <form method="post" class="choix-cartes">
+                        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
                         <?php foreach ($_SESSION['options'] as $cle => $option) : ?>
                             <button type="submit" name="choix" value="<?= $cle ?>" <?= $option['chance'] === 0 ? 'disabled' : '' ?>>
                                 <strong><?= htmlspecialchars($option['texte']) ?></strong>
@@ -178,6 +200,7 @@ function couleurCarte($couleur){
                             </button>
                         <?php endforeach; ?>
                     </form>
+                    <p class="choix-info">Un algorithme compte les cartes encore possibles et calcule les probabilités affichées pour vous aider à choisir. Ce jeu utilise uniquement un solde fictif, sans argent réel.</p>
                 <?php else : ?>
                     <section class="resultat">
                         <h2><?= $_SESSION['resultat'] ?></h2>
@@ -190,10 +213,9 @@ function couleurCarte($couleur){
                         </p>
                         <p>Choix joué : <strong><?= htmlspecialchars($_SESSION['options'][$_SESSION['choixJoue']]['texte']) ?></strong></p>
                         <form method="post" class="actions">
+                            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
                             <?php if ($_SESSION['solde'] > 0) : ?>
                                 <button type="submit" name="rejouer">Manche suivante</button>
-                            <?php else : ?>
-                                <a class="bouton-principal" href="mini_jeux.php">Gagner du solde dans les mini-jeux</a>
                             <?php endif; ?>
                             <button type="submit" name="fin">Quitter</button>
                         </form>

@@ -1,18 +1,24 @@
 # Musée de demain
 
-Prototype de site pour le sujet national de la Nuit de l’Info 2026 : un musée imaginaire des réussites de l’Humanité.
+Prototype de musée numérique pour la Nuit de l’Info 2026. La collection présente 50 repères historiques de 2006 à 2025 et 7 projections imaginées jusqu’en 2046. Chaque projection est signalée comme telle dans le musée.
 
-## Lancer le prototype
+## Lancer le site
 
-Ouvrir `index.html` dans un navigateur. Le site est statique et n’a pas besoin d’installation ni de serveur.
+Les pages du musée peuvent être ouvertes depuis `index.html`. Pour jouer aussi au casino, il faut un serveur PHP : depuis ce dossier, lancer `php -S 127.0.0.1:8000`, puis ouvrir <http://127.0.0.1:8000/>. La table de cartes de la visite ouvre WhiteJan avec la touche E.
 
-## Pages
+Le labyrinthe des Portes charge Phaser depuis un CDN. Les images de certaines fiches sont chargées depuis Wikimedia lorsqu’une connexion Internet est disponible; une illustration locale s’affiche en secours.
 
-- **Labyrinthe des Portes (`labyrinthe-portes.html`)** : jeu à part entière avec modes, monstres et classement. Il est aussi accessible depuis la page du labyrinthe calme.
+## Projet principal
 
-- **Labyrinthe (`labyrinthe.html`)** : entrée depuis la porte de la salle casino. Parcours le labyrinthe avec les flèches du clavier ou les commandes à l’écran, puis retourne au casino.
+- **Accueil (`index.html`)** : carrousel et fiches empilées, déplaçables à la souris, au doigt ou au clavier. Une fiche retirée peut être restaurée; « Mélanger » redistribue les fiches visibles.
+- **Visite (`visite.html`)** : promenade au clavier dans un musée bouclé, avec couloirs, salles, objets, album et Pingu. Choisir un objet trace un itinéraire. Appuyer sur E près d’un objet ouvre sa fiche; près de la table du casino, E lance le jeu de cartes.
+- **Labyrinthe calme (`labyrinthe.html`)** : visite séparée au clavier, accessible depuis la porte du casino.
 
-- **Accueil (`index.html`)** : carrousel et grand espace de fiches empilées. Glisser une carte à la souris ou au doigt; quand elle est sélectionnée, les flèches la déplacent aussi. Le bouton × la retire, « Tout réafficher » restaure les fiches retirées et « Mélanger » redistribue les fiches visibles. « Lire la fiche » ouvre son détail.
-- **Visite (`visite.html`)** : plan vu du dessus avec un grand couloir en tapis rouge, des galeries latérales et des croisements. Le personnage marche en continu; la caméra rapprochée le garde au centre. Les objets sont accrochés aux murs des salles; les grandes pièces sont exposées au centre des croisements, avec deux cases libres de chaque côté et des barrières autour. Choisir un objet dans la liste trace un itinéraire lumineux jusqu’à lui, actualisé pendant le déplacement. Le bouton « Plein écran » agrandit la visite à la fenêtre du navigateur. Des cartes-indices révèlent aussi la direction d’un objet. Les murs et barrières bloquent le passage. Les fiches affichent les images libres disponibles sur Wikipédia/Wikimedia et indiquent leur source et leur licence; une illustration locale sert de secours. Maintenir les flèches ou les boutons directionnels permet d’explorer; s’approcher d’un objet puis appuyer sur Entrée ouvre sa fiche.
+## Quêtes partenaires
 
-L’accueil contient 50 repères réels de 2006 à 2025, définis dans `app.js`. Des liens vers des sources officielles sont disponibles sur plusieurs fiches.
+Les quêtes sont facultatives par rapport au projet national. Dans ce dépôt, le labyrinthe des portes, la quête de recherche de Pingu et le casino sont présents. Le casse-site Capgemini est, selon l’équipe, développé sur une autre branche et n’est donc pas inclus dans ce checkout. Le loader café Litha n’est pas encore développé.
+
+- **Labyrinthe des Portes (`labyrinthe-portes.html`)** : modes de jeu, portes à effets, score, chronomètre, pseudo et classement local. Les règles et les effets sont décrits sur la page.
+- **Casino CGI — WhiteJan (`whitejan.php`)** : un seul jeu de cartes. L’algorithme compte les cartes encore possibles et calcule les probabilités présentées au joueur. Le solde est fictif et n’a aucune valeur monétaire.
+
+Avant le dépôt, ajouter les liens de démonstration et le guide jury exigés par les quêtes auxquelles l’équipe participe. Pour CGI, le guide doit expliquer où trouver la table, comment jouer et comment fonctionne le calcul des probabilités.

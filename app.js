@@ -49,7 +49,20 @@ const museumObjects = [
   { id: 'euclid', name: 'Le télescope spatial Euclid', year: '2023', category: 'Exploration spatiale', short: 'Une mission européenne cartographie l’Univers sombre.', description: 'L’Agence spatiale européenne lance Euclid en 2023. Le télescope observe des milliards de galaxies pour étudier l’expansion de l’Univers et la matière noire.', icon: '🌠', color: 'book' },
   { id: 'vision-pro', name: 'Apple Vision Pro', year: '2024', category: 'Réalité mixte', short: 'Un ordinateur spatial superpose interfaces numériques et monde réel.', description: 'Apple Vision Pro est commercialisé aux États-Unis en février 2024. Il introduit une interface spatiale contrôlée par le regard, les mains et la voix.', icon: '🥽', color: 'prism', source: { label: 'Apple, annonce officielle de disponibilité', url: 'https://www.apple.com/newsroom/2024/01/apple-vision-pro-available-in-the-us-on-february-2/' } },
   { id: 'switch-2', name: 'Nintendo Switch 2', year: '2025', category: 'Jeu vidéo', short: 'Une nouvelle console hybride prolonge le jeu à la maison et en mobilité.', description: 'Nintendo Switch 2 est lancée le 5 juin 2025 avec un écran plus grand, de nouveaux contrôleurs et des fonctions de communication en ligne.', icon: '🎮', color: 'coral', source: { label: 'Nintendo, annonce officielle de lancement', url: 'https://www.nintendo.com/us/whatsnew/power-up-your-play-with-nintendo-switch-2-and-mario-kart-world-launching-today/' } },
+  { id: 'future-climate-network', name: 'Réseau citoyen d’alerte climatique', year: '2026', category: 'Climat', speculative: true, short: 'Des observations locales partagées aident les quartiers à se préparer.', description: 'Projection imaginée pour le musée, et non fait historique : des habitants, écoles et communes partagent des mesures locales pour mieux anticiper canicules, crues et sécheresses.', icon: '🌦️', color: 'ocean' },
+  { id: 'future-reversible-buildings', name: 'Bâtiments réversibles', year: '2030', category: 'Architecture', speculative: true, short: 'Des bâtiments conçus pour être réparés, démontés et réutilisés.', description: 'Projection imaginée pour le musée, et non fait historique : les bâtiments sont conçus avec des matériaux réemployables et peuvent changer d’usage sans être démolis.', icon: '🏙️', color: 'seed' },
+  { id: 'future-personal-medicine', name: 'Soins personnalisés accessibles', year: '2032', category: 'Santé', speculative: true, short: 'Des traitements adaptés aux patients deviennent plus accessibles.', description: 'Projection imaginée pour le musée, et non fait historique : des progrès en médecine personnalisée sont accompagnés de règles garantissant l’accès aux soins et la protection des données de santé.', icon: '🧬', color: 'water' },
+  { id: 'future-reef-restoration', name: 'Restauration des récifs coralliens', year: '2035', category: 'Biodiversité', speculative: true, short: 'La recherche et les communautés restaurent des récifs fragilisés.', description: 'Projection imaginée pour le musée, et non fait historique : des équipes scientifiques et des communautés côtières associent observation, protection et restauration des récifs.', icon: '🪸', color: 'coral' },
+  { id: 'future-renewable-storage', name: 'Réseau de stockage renouvelable', year: '2038', category: 'Énergie', speculative: true, short: 'Des solutions réparables stockent mieux l’énergie renouvelable.', description: 'Projection imaginée pour le musée, et non fait historique : des réseaux locaux combinent plusieurs formes de stockage, réparent leurs équipements et réutilisent leurs matériaux.', icon: '🔋', color: 'solar' },
+  { id: 'future-moon-science', name: 'Laboratoire scientifique lunaire partagé', year: '2042', category: 'Exploration spatiale', speculative: true, short: 'Des équipes de plusieurs pays étudient la Lune ensemble.', description: 'Projection imaginée pour le musée, et non fait historique : un laboratoire lunaire partagé soutient la recherche scientifique et la coopération internationale.', icon: '🌙', color: 'prism' },
+  { id: 'future-open-learning', name: 'Savoirs ouverts pour tous', year: '2046', category: 'Éducation', speculative: true, short: 'Des ressources scientifiques adaptées sont accessibles partout.', description: 'Projection imaginée pour le musée, et non fait historique : des bibliothèques de savoirs ouvertes, multilingues et accessibles permettent à chacun d’apprendre et de contribuer.', icon: '📚', color: 'book' },
 ];
+
+function formatObjectMeta(object) {
+  return object.speculative
+    ? `${object.year} · Projection imaginée · ${object.category}`
+    : `${object.year} · ${object.category}`;
+}
 
 const wikipediaPages = {
   wii: 'Wii', twitter: 'Twitter', iphone: 'IPhone (1st generation)', kindle: 'Amazon Kindle',
@@ -151,7 +164,7 @@ function renderAlbum() {
     const title = document.createElement('h3');
     title.textContent = object.name;
     const meta = document.createElement('p');
-    meta.textContent = `${object.year} · ${object.category}`;
+    meta.textContent = formatObjectMeta(object);
     card.append(art, title, meta);
     albumGrid.append(card);
   });
@@ -199,7 +212,7 @@ function makeObjectImage(object, alt = object.imageAlt || object.name) {
       <path d="M80 54h480M80 64h480" stroke="#fff" stroke-opacity=".12"/>
       <rect x="247" y="73" width="146" height="188" rx="34" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>
       <text x="320" y="207" text-anchor="middle" font-size="96" font-family="Segoe UI Emoji, Apple Color Emoji, sans-serif">${object.icon}</text>
-      <text x="320" y="326" text-anchor="middle" font-size="15" letter-spacing="5" fill="#fff" fill-opacity=".76" font-family="Segoe UI, sans-serif">COLLECTION · ${object.year}</text>
+      <text x="320" y="326" text-anchor="middle" font-size="15" letter-spacing="5" fill="#fff" fill-opacity=".76" font-family="Segoe UI, sans-serif">${object.speculative ? 'PROJECTION' : 'COLLECTION'} · ${object.year}</text>
     </svg>`;
   const image = document.createElement('img');
   image.className = 'object-illustration';
@@ -338,14 +351,14 @@ function openObject(object) {
   }
   if (detail.title) {
     detail.title.textContent = object.name;
-    detail.meta.textContent = `${object.year} · ${object.category}`;
+    detail.meta.textContent = formatObjectMeta(object);
     setObjectArtwork(detail.art, object, `detail-art art-${object.color}`);
     updateImageCredit(detail.imageCredit, object);
     detail.description.textContent = object.description;
   }
 
   const dialog = document.querySelector('#object-dialog');
-  document.querySelector('#dialog-meta').textContent = `${object.year} · ${object.category}`;
+  document.querySelector('#dialog-meta').textContent = formatObjectMeta(object);
   setObjectArtwork(document.querySelector('#dialog-art'), object, `dialog-art art-${object.color}`);
   updateImageCredit(document.querySelector('#dialog-image-credit'), object);
   document.querySelector('#dialog-title').textContent = object.name;
@@ -453,7 +466,7 @@ function renderCards(objects) {
     body.className = 'object-card-body';
     const meta = document.createElement('span');
     meta.className = 'object-meta';
-    meta.textContent = `${object.year} · ${object.category}`;
+    meta.textContent = formatObjectMeta(object);
     const title = document.createElement('strong');
     title.className = 'object-card-title';
     title.textContent = object.name;
@@ -659,10 +672,13 @@ function createCrossingSlots() {
 function createWallSlots(hubs) {
   const slots = [];
   for (const hub of hubs) {
-    // Deux objets par salle : un sur le mur du haut et un sur celui du bas.
+    // Deux emplacements sur les murs haut/bas, plus deux aux murs latéraux.
     for (const offset of [-6, 6]) {
       slots.push({ x: hub.x - 6, y: hub.y + offset });
       slots.push({ x: hub.x + 6, y: hub.y + offset });
+    }
+    for (const side of [-10, 10]) {
+      for (const offset of [-4, 4]) slots.push({ x: hub.x + side, y: hub.y + offset });
     }
   }
   return shuffle(slots);
@@ -698,6 +714,7 @@ function createMapObjects() {
   const largeObjects = objects.filter(object => largeDisplayIds.has(object.id));
   const otherObjects = objects.filter(object => !largeDisplayIds.has(object.id));
   const crossingSlots = createCrossingSlots();
+  const allCrossingSlots = [...crossingSlots];
   const exhibits = largeObjects.map(object => {
     const slot = takeFreeSlot(crossingSlots, occupiedCells, largeDisplayRadius);
     if (!slot) return null;
@@ -705,7 +722,7 @@ function createMapObjects() {
     reserveLargeDisplay(slot);
     return { object, ...slot, displayType: 'island' };
   }).filter(Boolean);
-  const hubs = [...exhibits, ...crossingSlots];
+  const hubs = allCrossingSlots;
   const wallSlots = createWallSlots(hubs);
   const remainingExhibits = otherObjects.map(object => {
     const slot = takeFreeSlot(wallSlots, occupiedCells, 0, false);
@@ -1156,10 +1173,19 @@ function adjacentCasinoDoor() {
   return distance <= 1.6 ? { door: casinoDoor, distance } : null;
 }
 
+function adjacentCasinoTable() {
+  const table = casinoFurniture.find(item => item.type === 'table');
+  if (!table) return null;
+  const distance = Math.abs(wrappedDelta(player.x, table.x + .5, museumWidth))
+    + Math.abs(wrappedDelta(player.y, table.y + .5, museumHeight));
+  return distance <= 2.5 ? { table, distance } : null;
+}
+
 function nearbyInteraction() {
   const object = adjacentObject();
   const hint = adjacentHintCard();
   const mazeDoor = adjacentCasinoDoor();
+  const casinoTable = adjacentCasinoTable();
   const pingu = penguinPosition();
   const penguinDistance = Math.abs(wrappedDelta(player.x, pingu.x, museumWidth))
     + Math.abs(wrappedDelta(player.y, pingu.y, museumHeight));
@@ -1167,8 +1193,10 @@ function nearbyInteraction() {
     object && { type: 'object', ...object },
     hint && { type: 'hint', ...hint },
     mazeDoor && { type: 'casino-door', ...mazeDoor },
+    casinoTable && { type: 'casino-table', ...casinoTable },
     penguinDistance <= 1.6 && { type: 'penguin', distance: penguinDistance },
   ].filter(Boolean);
+  if (casinoTable) return { type: 'casino-table', ...casinoTable };
   return choices.sort((first, second) => first.distance - second.distance)[0] || null;
 }
 
@@ -1177,13 +1205,15 @@ let promptedObjectId = null;
 function updateInteractionPrompt() {
   const nearby = nearbyInteraction();
   if (penguinDialogue && nearby?.type !== 'penguin') penguinDialogue.hidden = true;
-  const nextId = nearby ? `${nearby.type}:${nearby.type === 'hint' ? nearby.card.id : nearby.type === 'object' ? nearby.item.object.id : nearby.type === 'casino-door' ? 'labyrinthe' : 'pingu'}` : null;
+  const nextId = nearby ? `${nearby.type}:${nearby.type === 'hint' ? nearby.card.id : nearby.type === 'object' ? nearby.item.object.id : nearby.type === 'casino-door' ? 'labyrinthe' : nearby.type === 'casino-table' ? 'whitejan' : 'pingu'}` : null;
   if (nextId !== promptedObjectId) {
     promptedObjectId = nextId;
     if (interactionPrompt && interactionPromptLabel) {
       interactionPrompt.hidden = !nearby;
       interactionPromptLabel.textContent = nearby?.type === 'casino-door'
         ? 'Entrer dans le labyrinthe'
+        : nearby?.type === 'casino-table'
+        ? 'Jouer à WhiteJan (solde fictif)'
         : nearby?.type === 'hint'
         ? 'Utiliser la carte-indice'
         : nearby?.type === 'penguin' ? 'Parler à Pingu'
@@ -1208,6 +1238,7 @@ function updatePlayer(message) {
   const nearby = updateInteractionPrompt();
   if (message) status.textContent = message;
   else if (nearby?.type === 'casino-door') status.textContent = 'Porte du casino : appuyez sur E pour entrer dans le labyrinthe.';
+  else if (nearby?.type === 'casino-table') status.textContent = 'Table de cartes : appuyez sur E pour jouer à WhiteJan avec un solde fictif.';
   else if (activeGuidanceId) status.textContent = routeStatus.textContent;
   else if (activeHintTargetId) {
     const target = mapObjects.find(item => item.object.id === activeHintTargetId);
@@ -1228,6 +1259,14 @@ function updatePlayer(message) {
 function enterLabyrinth() {
   try { sessionStorage.setItem('museum-return-to-casino', '1'); } catch { /* Le lien de retour reste disponible sans sauvegarde. */ }
   window.location.href = 'labyrinthe.html';
+}
+
+function enterCardGame() {
+  if (window.location.protocol === 'file:') {
+    status.textContent = 'WhiteJan nécessite PHP. Lancez « php -S 127.0.0.1:8000 » dans le dossier du projet, puis ouvrez http://127.0.0.1:8000/.';
+    return;
+  }
+  window.location.href = 'whitejan.php';
 }
 
 function talkToPingu() {
@@ -1259,7 +1298,7 @@ function talkToPingu() {
     penguinDialogue.textContent = dialogues[Math.floor(Math.random() * dialogues.length)];
     penguinDialogue.hidden = false;
   }
-  setQuestMessage(`Pingu aimerait voir ${target.name} (${target.year}). Retrouve l’objet dans le musée et appuie sur E près de sa fiche.`);
+  setQuestMessage(`Pingu aimerait voir ${target.name} (${formatObjectMeta(target)}). Retrouve l’objet dans le musée et appuie sur E près de sa fiche.`);
   status.textContent = `Pingu te confie une mission : retrouve ${target.name}.`;
 }
 
@@ -1271,7 +1310,7 @@ if (map) {
   [...museumObjects].sort((first, second) => first.year.localeCompare(second.year, 'fr') || first.name.localeCompare(second.name, 'fr')).forEach(object => {
     const option = document.createElement('option');
     option.value = object.id;
-    option.textContent = `${object.year} · ${object.name}`;
+    option.textContent = `${object.year} · ${object.name}${object.speculative ? ' · projection imaginée' : ''}`;
     routeTargetSelect.append(option);
     hintTargetSelect?.append(option.cloneNode(true));
   });
@@ -1326,6 +1365,7 @@ if (map) {
     event.preventDefault();
     const nearby = nearbyInteraction();
     if (nearby?.type === 'casino-door') enterLabyrinth();
+    else if (nearby?.type === 'casino-table') enterCardGame();
     else if (nearby?.type === 'penguin') talkToPingu();
     else if (nearby?.type === 'hint') showHintChooser(nearby.card.id);
     else if (nearby?.type === 'object') openObject(nearby.item.object);
