@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101c2c">
+    <meta name="description" content="Promenez-vous tranquillement dans le musée et découvrez ses objets.">
+    <title>Visite libre — Musée de demain</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+    <script src="casse-site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Musée de demain, accueil">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span><strong>Musée de demain</strong><small>Les réussites de l’Humanité</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="index.html" class="nav-link">Accueil</a>
+        <a href="index.html#objets" class="nav-link">Les objets</a>
+        <a href="visite.html" class="nav-link is-current" aria-current="page">Visiter le musée</a>
+      </nav>
+      <a class="button button-small" href="index.html#objets">Voir les collections <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="contenu" class="visit-page page-width">
+      <section class="visit-section" aria-labelledby="visit-title">
+        <div class="section-heading visit-heading">
+          <div>
+            <p class="eyebrow">PRENEZ VOTRE TEMPS</p>
+            <h1 class="visit-page-title" id="visit-title">Promenez-vous dans le musée</h1>
+            <p class="section-intro">Déplacez-vous tranquillement de salle en salle. Approchez-vous d’un objet et appuyez sur Entrée pour lire sa fiche.</p>
+          </div>
+          <div class="visit-badge"><span class="status-dot"></span> Visite libre</div>
+        </div>
+
+        <div class="visit-layout">
+          <div class="map-column">
+            <div class="map-topline"><span>PLAN DU MUSÉE</span><span>Vue de dessus</span></div>
+            <div class="museum-map" id="museum-map" tabindex="0" role="application" aria-label="Plan interactif du musée. Utilisez les flèches du clavier pour vous déplacer.">
+              <div class="map-room room-inventions"><span>INVENTIONS</span></div>
+              <div class="map-room room-vivant"><span>SCIENCES &amp; VIVANT</span></div>
+              <div class="map-room room-avenir"><span>DEMAIN</span></div>
+              <div class="map-hall hall-top"></div><div class="map-hall hall-bottom"></div>
+              <div class="map-wall wall-one"></div><div class="map-wall wall-two"></div>
+              <div class="map-room room-memoires"><span>MÉMOIRES</span></div>
+              <div class="map-room room-energie"><span>ÉNERGIES</span></div>
+              <div class="map-room room-oceans"><span>OCÉANS</span></div>
+              <div class="map-visitor" id="map-visitor" aria-label="Votre position"><span aria-hidden="true">●</span></div>
+              <div class="map-markers" id="map-markers"></div>
+            </div>
+            <div class="map-footer">
+              <p id="visit-status" aria-live="polite">Cliquez sur le plan, puis utilisez les flèches pour vous déplacer.</p>
+              <div class="direction-pad" aria-label="Commandes de déplacement">
+                <button type="button" data-move="up" aria-label="Aller vers le haut">↑</button>
+                <button type="button" data-move="left" aria-label="Aller vers la gauche">←</button>
+                <button type="button" data-move="down" aria-label="Aller vers le bas">↓</button>
+                <button type="button" data-move="right" aria-label="Aller vers la droite">→</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="visit-aside" aria-label="Aide et fiche de l’objet">
+            <div class="aside-title"><span class="aside-icon" aria-hidden="true">⌖</span><div><h2>Votre visite</h2><p>Exploration à votre rythme</p></div></div>
+            <div class="legend-list">
+              <div class="legend-item"><span class="legend-symbol visitor-symbol" aria-hidden="true">●</span><div><strong>Vous</strong><small>Votre position sur le plan</small></div></div>
+              <div class="legend-item"><span class="legend-symbol object-symbol" aria-hidden="true">✦</span><div><strong>Objet du musée</strong><small>Approchez-vous pour le découvrir</small></div></div>
+              <div class="legend-item"><span class="legend-symbol room-symbol" aria-hidden="true">▧</span><div><strong>Fiche d’objet</strong><small>Appuyez sur Entrée à proximité</small></div></div>
+            </div>
+            <div class="object-detail" id="object-detail" aria-live="polite">
+              <p class="detail-kicker">FICHE DE DÉCOUVERTE</p>
+              <div class="detail-art" id="detail-art" aria-hidden="true">✦</div>
+              <h3 id="detail-title">Choisissez un objet</h3>
+              <p class="detail-meta" id="detail-meta">Une collection à explorer</p>
+              <p class="detail-description" id="detail-description">Sélectionnez un symbole sur le plan ou approchez-vous d’un objet pour en lire l’histoire.</p>
+            </div>
+            <p class="keyboard-hint"><span aria-hidden="true">↑ ↓ ← →</span> Déplacement au clavier</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer page-width">
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">M</span><span><strong>Musée de demain</strong><small>Les réussites de l’Humanité</small></span></a>
+      <p>Un musée imaginaire, ouvert à toutes et à tous.</p>
+      <a class="text-link" href="index.html">Retour à l’accueil</a>
+    </footer>
+
+    <dialog class="object-dialog" id="object-dialog" aria-labelledby="dialog-title">
+      <form method="dialog"><button class="dialog-close" aria-label="Fermer la fiche">×</button></form>
+      <p class="detail-kicker" id="dialog-meta"></p>
+      <div class="dialog-art" id="dialog-art" aria-hidden="true"></div>
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-description"></p>
+      <button class="button dialog-done" id="dialog-done" type="button">Continuer la visite</button>
+    </dialog>
+  </body>
+</html>
