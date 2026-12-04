@@ -4,7 +4,7 @@ Prototype de musée numérique pour la Nuit de l’Info 2026. La collection pré
 
 ## Lancer le site
 
-Les pages du musée peuvent être ouvertes depuis `index.html`. Pour jouer aussi au casino, il faut un serveur PHP : depuis ce dossier, lancer `php -S 127.0.0.1:8000`, puis ouvrir <http://127.0.0.1:8000/>. La table de cartes de la visite ouvre WhiteJan avec la touche E.
+Sous Windows, double-cliquer sur `lancer-musee.bat` démarre le serveur PHP local et ouvre le musée; `lancer-whitejan.bat` ouvre directement le casino avec PHP. Ne pas ouvrir `whitejan.php` directement depuis l’explorateur : un navigateur ne peut pas exécuter PHP depuis un fichier local. Pour démarrer manuellement, lancer `php -S 127.0.0.1:8000` depuis ce dossier. La table de cartes de la visite ouvre WhiteJan avec la touche E.
 
 Le labyrinthe des Portes charge Phaser depuis un CDN. Les images de certaines fiches sont chargées depuis Wikimedia lorsqu’une connexion Internet est disponible; une illustration locale s’affiche en secours.
 
@@ -18,7 +18,7 @@ Le labyrinthe des Portes charge Phaser depuis un CDN. Les images de certaines fi
 
 Les quêtes sont facultatives par rapport au projet national. Dans ce dépôt, le labyrinthe des portes, le mini-jeu de plateformes Pingu, la quête de recherche d’objet pendant la visite, le casse-site, le casino et le composant Litha sont présents. Le casse-site vient de la branche `harlan`.
 
-- **Labyrinthe des Portes (`labyrinthe-portes.html`)** : modes de jeu, portes à effets, score, chronomètre, pseudo et classement local. Les règles et les effets sont décrits sur la page.
+- **Labyrinthe des Portes (`labyrinthe-portes.html`)** : modes de jeu, portes à effets, score, chronomètre, pseudo et classement serveur avec secours local. Les règles et les effets sont décrits sur la page.
 - **Loader Litha (`quetes/litha-loader/`)** : composant de chargement modal réutilisable, avec animation, arrêt JavaScript, progression optionnelle et réduction des animations. La démo locale est dans `quetes/litha-loader/index.html`.
 - **Casse-site Capgemini (`casse-site.js`)** : casse-briques qui transforme les éléments visibles de la page en cibles. Le jeu est accessible depuis l’accueil et la visite.
 - **Casino CGI — WhiteJan (`whitejan.php`)** : un seul jeu de cartes. L’algorithme compte les cartes encore possibles et calcule les probabilités présentées au joueur. Le solde est fictif et n’a aucune valeur monétaire.

@@ -15,7 +15,7 @@ Depuis la racine du dépôt, lancer `php -S 127.0.0.1:8000`, puis ouvrir <http:/
 
 ## Quête 2 : Labyrinthe des Portes
 
-Ouvrir <http://127.0.0.1:8000/labyrinthe-portes.html>, ou entrer dans le casino depuis la visite et appuyer sur **E** près de sa porte. Saisir un pseudo (14 caractères maximum) et choisir un mode. Les classements sont enregistrés dans le navigateur utilisé. Le bouton « Retour au musée » ramène au casino.
+Ouvrir <http://127.0.0.1:8000/labyrinthe-portes.html>, ou entrer dans le casino depuis la visite et appuyer sur **E** près de sa porte. Saisir un pseudo (14 caractères maximum) et choisir un mode. Les scores sont envoyés au classement partagé par le serveur PHP; un classement local sert de secours hors ligne. Le bouton « Retour au musée » ramène au casino.
 
 **Commandes :** flèches, ZQSD ou WASD pour marcher; Espace ou clic pour tirer; P ou Échap pour mettre en pause; M pour couper ou rétablir le son.
 

@@ -34,7 +34,7 @@ var p=document.createElement('div');p.textContent=m;d.appendChild(p)},true);
 <section class="view" id="v-classement">
  <div class="card"><h2>🏆 Classements</h2><div class="tabs" id="modetabs"></div><div class="tabs" id="crittabs"></div>
  <table><thead id="head"></thead><tbody id="board"></tbody></table>
- <p><small>Classements enregistrés dans ce navigateur. Critères mesurés : score, portes, monstres abattus, combo max, murs détruits, tirs, temps (sprint).</small></p></div>
+ <p id="board-status" role="status" aria-live="polite"><small>Chargement du classement partagé…</small></p><p><small>Le classement partagé nécessite le serveur PHP; si celui-ci est indisponible, les scores de ce navigateur restent consultables. Critères : score, portes, monstres, combo, murs, tirs et temps (Sprint).</small></p></div>
  <p class="c"><a class="btn" href="#accueil">Jouer</a></p>
 </section>
 <section class="view" id="v-jeu"><div id="game"></div></section>

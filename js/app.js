@@ -38,7 +38,7 @@ window.endGame=function(r){
  r.reward=window.MuseumWallet?.creditScore(r.s)||0;
  const prev=load().filter(x=>x.m===r.m&&(r.m!=='sprint'||x.win));
  r.rec=r.m==='sprint'?(r.win&&prev.every(x=>x.t>r.t)):(r.s>0&&prev.every(x=>x.s<r.s));
- lastRes=r;const a=load();a.push({n:r.n,m:r.m,s:r.s,d:r.d,k:r.k,c:r.c,w:r.w,sh:r.sh,t:r.t,win:r.win});save(a.slice(-400));
+ lastRes=r;const record={n:r.n,m:r.m,s:r.s,d:r.d,k:r.k,c:r.c,w:r.w,sh:r.sh,t:r.t,win:r.win};const a=load();a.push(record);save(a.slice(-400));window.submitLeaderboardScore?.(record);
  setTimeout(()=>{location.hash='#resultat'},1500)};
 function play(m){const v=$('pseudo').value.trim()||pseudo||'Anonyme';pseudo=v.slice(0,14);try{localStorage.setItem('lab_pseudo',pseudo)}catch(e){}mode=m;location.hash='#jeu'}
 Object.keys(MODES).forEach(k=>{const b=document.createElement('button'),M=MODES[k];b.className='mode';b.dataset.mode=k;
