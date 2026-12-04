@@ -16,9 +16,10 @@ Le labyrinthe des Portes charge Phaser depuis un CDN. Les images de certaines fi
 
 ## Quêtes partenaires
 
-Les quêtes sont facultatives par rapport au projet national. Dans ce dépôt, le labyrinthe des portes, la quête de recherche de Pingu et le casino sont présents. Le casse-site Capgemini est, selon l’équipe, développé sur une autre branche et n’est donc pas inclus dans ce checkout. Le loader café Litha n’est pas encore développé.
+Les quêtes sont facultatives par rapport au projet national. Dans ce dépôt, le labyrinthe des portes, la quête de recherche de Pingu, le casse-site et le casino sont présents. Le casse-site vient de la branche `harlan`; le loader café Litha n’est pas encore développé.
 
 - **Labyrinthe des Portes (`labyrinthe-portes.html`)** : modes de jeu, portes à effets, score, chronomètre, pseudo et classement local. Les règles et les effets sont décrits sur la page.
+- **Casse-site Capgemini (`casse-site.js`)** : casse-briques qui transforme les éléments visibles de la page en cibles. Le jeu est accessible depuis l’accueil et la visite.
 - **Casino CGI — WhiteJan (`whitejan.php`)** : un seul jeu de cartes. L’algorithme compte les cartes encore possibles et calcule les probabilités présentées au joueur. Le solde est fictif et n’a aucune valeur monétaire.
 
 Avant le dépôt, ajouter les liens de démonstration et le guide jury exigés par les quêtes auxquelles l’équipe participe. Pour CGI, le guide doit expliquer où trouver la table, comment jouer et comment fonctionne le calcul des probabilités.
